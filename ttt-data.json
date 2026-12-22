@@ -1,0 +1,1929 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T12:20:00+09:00",
+  "items": [
+    {
+      "id": "n1",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "001",
+      "order": 1,
+      "title": "천박사 퇴마 연구소: 설경의 비밀",
+      "date": "2023.09.27"
+    },
+    {
+      "id": "n2",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "002",
+      "order": 2,
+      "title": "거미집",
+      "date": "2023.09.28"
+    },
+    {
+      "id": "n3",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "003",
+      "order": 3,
+      "title": "1947 보스톤",
+      "date": "2023.09.29"
+    },
+    {
+      "id": "n4",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "004",
+      "order": 4,
+      "title": "화란",
+      "date": "2023.10.11"
+    },
+    {
+      "id": "n5",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "005",
+      "order": 5,
+      "title": "블루 자이언트",
+      "date": "2023.10.18"
+    },
+    {
+      "id": "n6",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "006",
+      "order": 6,
+      "title": "그대들은 어떻게 살 것인가",
+      "date": "2023.10.25"
+    },
+    {
+      "id": "n7",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "007",
+      "order": 7,
+      "title": "괴물",
+      "date": "2023.11.29"
+    },
+    {
+      "id": "n8",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "008",
+      "order": 8,
+      "title": "나폴레옹",
+      "date": "2023.12.06"
+    },
+    {
+      "id": "n9",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "009",
+      "order": 9,
+      "title": "노량: 죽음의 바다",
+      "date": "2023.12.20"
+    },
+    {
+      "id": "n10",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "010",
+      "order": 10,
+      "title": "아쿠아맨과 로스트 킹덤",
+      "date": "2023.12.20"
+    },
+    {
+      "id": "n11",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "011",
+      "order": 11,
+      "title": "위시",
+      "date": "2024.01.03"
+    },
+    {
+      "id": "n12",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "012",
+      "order": 12,
+      "title": "스즈메의 문단속",
+      "date": "2024.01.10"
+    },
+    {
+      "id": "n13",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "013",
+      "order": 13,
+      "title": "상견니",
+      "date": "2024.01.25"
+    },
+    {
+      "id": "n14",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "014",
+      "order": 14,
+      "title": "웡카",
+      "date": "2024.01.31"
+    },
+    {
+      "id": "n15",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "015",
+      "order": 15,
+      "title": "귀멸의 칼날: 인연의 기적, 그리고 합동 강화 훈련으로",
+      "date": "2024.02.14"
+    },
+    {
+      "id": "n16",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "016",
+      "order": 16,
+      "title": "파묘",
+      "date": "2024.02.22"
+    },
+    {
+      "id": "n17",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "017",
+      "order": 17,
+      "title": "듄: 파트 2",
+      "date": "2024.02.28"
+    },
+    {
+      "id": "n18",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "018",
+      "order": 18,
+      "title": "패스트 라이브즈",
+      "date": "2024.03.06"
+    },
+    {
+      "id": "n19",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "019",
+      "order": 19,
+      "title": "메이 디셈버",
+      "date": "2024.03.13"
+    },
+    {
+      "id": "n20",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "020",
+      "order": 20,
+      "title": "극장판 스파이 패밀리 코드: 화이트",
+      "date": "2024.03.20"
+    },
+    {
+      "id": "n21",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "021",
+      "order": 21,
+      "title": "고질라 X 콩: 뉴 엠파이어",
+      "date": "2024.03.27"
+    },
+    {
+      "id": "n22",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "022",
+      "order": 22,
+      "title": "기동전사 건담 SEED FREEDOM",
+      "date": "2024.04.03"
+    },
+    {
+      "id": "n23",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "023",
+      "order": 23,
+      "title": "유미의 세포들 더 무비",
+      "date": "2024.04.03"
+    },
+    {
+      "id": "n24",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "024",
+      "order": 24,
+      "title": "쿵푸팬더 4",
+      "date": "2024.04.10"
+    },
+    {
+      "id": "n25",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "025",
+      "order": 25,
+      "title": "챌린저스",
+      "date": "2024.04.24"
+    },
+    {
+      "id": "n26",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "026",
+      "order": 26,
+      "title": "혹성탈출: 새로운 시대",
+      "date": "2024.05.08"
+    },
+    {
+      "id": "n27",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "027",
+      "order": 27,
+      "title": "가필드 더 무비",
+      "date": "2024.05.15"
+    },
+    {
+      "id": "n28",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "028",
+      "order": 28,
+      "title": "극장판 하이큐!! 쓰레기장의 결전",
+      "date": "2024.05.15"
+    },
+    {
+      "id": "n29",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "029",
+      "order": 29,
+      "title": "청춘 18X2 너에게로 이어지는 길",
+      "date": "2024.05.22"
+    },
+    {
+      "id": "n30",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "030",
+      "order": 30,
+      "title": "퓨리오사: 매드맥스 사가",
+      "date": "2024.05.22"
+    },
+    {
+      "id": "n31",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "031",
+      "order": 31,
+      "title": "설계자",
+      "date": "2024.05.29"
+    },
+    {
+      "id": "n32",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "032",
+      "order": 32,
+      "title": "원더랜드",
+      "date": "2024.06.05"
+    },
+    {
+      "id": "n33",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "033",
+      "order": 33,
+      "title": "인사이드 아웃 2",
+      "date": "2024.06.12"
+    },
+    {
+      "id": "n34",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "034",
+      "order": 34,
+      "title": "하이재킹",
+      "date": "2024.06.21"
+    },
+    {
+      "id": "n35",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "035",
+      "order": 35,
+      "title": "콰이어트 플레이스: 첫째 날",
+      "date": "2024.06.26"
+    },
+    {
+      "id": "n36",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "036",
+      "order": 36,
+      "title": "데드풀과 울버린",
+      "date": "2024.07.24"
+    },
+    {
+      "id": "n37",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "037",
+      "order": 37,
+      "title": "슈퍼배드 4",
+      "date": "2024.07.24"
+    },
+    {
+      "id": "n38",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "038",
+      "order": 38,
+      "title": "파일럿",
+      "date": "2024.07.31"
+    },
+    {
+      "id": "n39",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "039",
+      "order": 39,
+      "title": "에이리언: 로물루스",
+      "date": "2024.08.14"
+    },
+    {
+      "id": "n40",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "040",
+      "order": 40,
+      "title": "행복의 나라",
+      "date": "2024.08.14"
+    },
+    {
+      "id": "n41",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "041",
+      "order": 41,
+      "title": "안녕, 할부지",
+      "date": "2024.09.04"
+    },
+    {
+      "id": "n42",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "042",
+      "order": 42,
+      "title": "러빙 빈센트",
+      "date": "2024.09.05"
+    },
+    {
+      "id": "n43",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "043",
+      "order": 43,
+      "title": "베테랑2",
+      "date": "2024.09.13"
+    },
+    {
+      "id": "n44",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "044",
+      "order": 44,
+      "title": "극장총집편 봇치 더 록! 후편",
+      "date": "2024.09.25"
+    },
+    {
+      "id": "n45",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "045",
+      "order": 45,
+      "title": "트랜스포머 ONE",
+      "date": "2024.09.25"
+    },
+    {
+      "id": "n46",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "046",
+      "order": 46,
+      "title": "조커: 폴리 아 되",
+      "date": "2024.10.01"
+    },
+    {
+      "id": "n47",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "047",
+      "order": 47,
+      "title": "너의 색",
+      "date": "2024.10.12"
+    },
+    {
+      "id": "n48",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "048",
+      "order": 48,
+      "title": "베놈: 라스트 댄스",
+      "date": "2024.10.23"
+    },
+    {
+      "id": "n49",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "049",
+      "order": 49,
+      "title": "날씨의 아이",
+      "date": "2024.10.30"
+    },
+    {
+      "id": "n50",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "050",
+      "order": 50,
+      "title": "글래디에이터 II",
+      "date": "2024.11.13"
+    },
+    {
+      "id": "n51",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "051",
+      "order": 51,
+      "title": "사흘",
+      "date": "2024.11.14"
+    },
+    {
+      "id": "n52",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "052",
+      "order": 52,
+      "title": "위키드",
+      "date": "2024.11.20"
+    },
+    {
+      "id": "n53",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "053",
+      "order": 53,
+      "title": "모아나 2",
+      "date": "2024.11.27"
+    },
+    {
+      "id": "n54",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "054",
+      "order": 54,
+      "title": "나 혼자만 레벨업 -리어웨이크닝-",
+      "date": "2024.11.28"
+    },
+    {
+      "id": "n55",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "055",
+      "order": 55,
+      "title": "서브스턴스",
+      "date": "2024.12.11"
+    },
+    {
+      "id": "n56",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "056",
+      "order": 56,
+      "title": "극장판 주술회전 0",
+      "date": "2024.12.11"
+    },
+    {
+      "id": "n57",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "057",
+      "order": 57,
+      "title": "무파사: 라이온 킹",
+      "date": "2024.12.18"
+    },
+    {
+      "id": "n58",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "058",
+      "order": 58,
+      "title": "하얼빈",
+      "date": "2024.12.24"
+    },
+    {
+      "id": "n59",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "059",
+      "order": 59,
+      "title": "시빌 워: 분열의 시대",
+      "date": "2024.12.31"
+    },
+    {
+      "id": "n60",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "060",
+      "order": 60,
+      "title": "수퍼 소닉 3",
+      "date": "2025.01.01"
+    },
+    {
+      "id": "n61",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "061",
+      "order": 61,
+      "title": "페라리",
+      "date": "2025.01.08"
+    },
+    {
+      "id": "n62",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "062",
+      "order": 62,
+      "title": "히트맨2",
+      "date": "2025.01.24"
+    },
+    {
+      "id": "n63",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "063",
+      "order": 63,
+      "title": "검은 수녀들",
+      "date": "2025.01.24"
+    },
+    {
+      "id": "n64",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "064",
+      "order": 64,
+      "title": "극장판 쿠로코의 농구 라스트 게임",
+      "date": "2025.02.05"
+    },
+    {
+      "id": "n65",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "065",
+      "order": 65,
+      "title": "캡틴 아메리카: 브레이브 뉴 월드",
+      "date": "2025.02.12"
+    },
+    {
+      "id": "n66",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "066",
+      "order": 66,
+      "title": "컴플리트 언노운",
+      "date": "2025.02.26"
+    },
+    {
+      "id": "n67",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "067",
+      "order": 67,
+      "title": "미키 17",
+      "date": "2025.02.28"
+    },
+    {
+      "id": "n68",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "068",
+      "order": 68,
+      "title": "위플래쉬",
+      "date": "2025.03.12"
+    },
+    {
+      "id": "n69",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "069",
+      "order": 69,
+      "title": "백설공주",
+      "date": "2025.03.19"
+    },
+    {
+      "id": "n70",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "070",
+      "order": 70,
+      "title": "승부",
+      "date": "2025.03.26"
+    },
+    {
+      "id": "n71",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "071",
+      "order": 71,
+      "title": "베러맨",
+      "date": "2025.04.09"
+    },
+    {
+      "id": "n72",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "072",
+      "order": 72,
+      "title": "아마추어",
+      "date": "2025.04.09"
+    },
+    {
+      "id": "n73",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "073",
+      "order": 73,
+      "title": "썬더볼츠*",
+      "date": "2025.04.30"
+    },
+    {
+      "id": "n74",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "074",
+      "order": 74,
+      "title": "파과",
+      "date": "2025.04.30"
+    },
+    {
+      "id": "n75",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "075",
+      "order": 75,
+      "title": "괴수 8호: 미션 리컨",
+      "date": "2025.05.07"
+    },
+    {
+      "id": "n76",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "076",
+      "order": 76,
+      "title": "바이러스",
+      "date": "2025.05.07"
+    },
+    {
+      "id": "n77",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "077",
+      "order": 77,
+      "title": "극장판 귀멸의 칼날: 무한열차편",
+      "date": "2025.05.10"
+    },
+    {
+      "id": "n78",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "078",
+      "order": 78,
+      "title": "미션 임파서블: 파이널 레코닝",
+      "date": "2025.05.17"
+    },
+    {
+      "id": "n79",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "079",
+      "order": 79,
+      "title": "릴로 & 스티치",
+      "date": "2025.05.21"
+    },
+    {
+      "id": "n80",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "080",
+      "order": 80,
+      "title": "소주전쟁",
+      "date": "2025.05.30"
+    },
+    {
+      "id": "n81",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "081",
+      "order": 81,
+      "title": "드래곤 길들이기",
+      "date": "2025.06.06"
+    },
+    {
+      "id": "n82",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "082",
+      "order": 82,
+      "title": "인생은 아름다워",
+      "date": "2025.06.11"
+    },
+    {
+      "id": "n83",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "083",
+      "order": 83,
+      "title": "엘리오",
+      "date": "2025.06.18"
+    },
+    {
+      "id": "n84",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "084",
+      "order": 84,
+      "title": "퀴어",
+      "date": "2025.06.20"
+    },
+    {
+      "id": "n85",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "085",
+      "order": 85,
+      "title": "바람계곡의 나우시카",
+      "date": "2025.06.25"
+    },
+    {
+      "id": "n86",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "086",
+      "order": 86,
+      "title": "F1 더 무비",
+      "date": "2025.06.25"
+    },
+    {
+      "id": "n87",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "087",
+      "order": 87,
+      "title": "쥬라기 월드: 새로운 시작",
+      "date": "2025.07.02"
+    },
+    {
+      "id": "n88",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "088",
+      "order": 88,
+      "title": "슈퍼맨",
+      "date": "2025.07.09"
+    },
+    {
+      "id": "n89",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "089",
+      "order": 89,
+      "title": "전지적 독자 시점",
+      "date": "2025.07.23"
+    },
+    {
+      "id": "n90",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "090",
+      "order": 90,
+      "title": "판타스틱 4: 새로운 출발",
+      "date": "2025.07.24"
+    },
+    {
+      "id": "n91",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "091",
+      "order": 91,
+      "title": "좀비딸",
+      "date": "2025.07.30"
+    },
+    {
+      "id": "n92",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "092",
+      "order": 92,
+      "title": "발레리나",
+      "date": "2025.08.06"
+    },
+    {
+      "id": "n93",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "093",
+      "order": 93,
+      "title": "스머프",
+      "date": "2025.08.06"
+    },
+    {
+      "id": "n94",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "094",
+      "order": 94,
+      "title": "극장판 귀멸의 칼날: 무한성편",
+      "date": "2025.08.25"
+    },
+    {
+      "id": "n95",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "095",
+      "order": 95,
+      "title": "첫사랑 엔딩",
+      "date": "2025.08.27"
+    },
+    {
+      "id": "n96",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "096",
+      "order": 96,
+      "title": "토이 스토리",
+      "date": "2025.09.10"
+    },
+    {
+      "id": "n97",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "097",
+      "order": 97,
+      "title": "모노노케 히메",
+      "date": "2025.09.17"
+    },
+    {
+      "id": "n98",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "098",
+      "order": 98,
+      "title": "극장판 체인소 맨: 레제편",
+      "date": "2025.09.24"
+    },
+    {
+      "id": "n99",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "099",
+      "order": 99,
+      "title": "어쩔수가없다",
+      "date": "2025.09.24"
+    },
+    {
+      "id": "n100",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "100",
+      "order": 100,
+      "title": "원 배틀 애프터 어나더",
+      "date": "2025.10.01"
+    },
+    {
+      "id": "n101",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "101",
+      "order": 101,
+      "title": "연의 편지",
+      "date": "2025.10.01"
+    },
+    {
+      "id": "n102",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "102",
+      "order": 102,
+      "title": "나쁜계집애: 달려라 하니",
+      "date": "2025.10.07"
+    },
+    {
+      "id": "n103",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "103",
+      "order": 103,
+      "title": "극장판 주술회전: 회옥·옥절",
+      "date": "2025.10.16"
+    },
+    {
+      "id": "n104",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "104",
+      "order": 104,
+      "title": "코렐라인",
+      "date": "2025.10.22"
+    },
+    {
+      "id": "n105",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "105",
+      "order": 105,
+      "title": "부고니아",
+      "date": "2025.11.05"
+    },
+    {
+      "id": "n106",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "106",
+      "order": 106,
+      "title": "프레데터: 죽음의 땅",
+      "date": "2025.11.05"
+    },
+    {
+      "id": "n107",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "107",
+      "order": 107,
+      "title": "국보",
+      "date": "2025.11.19"
+    },
+    {
+      "id": "n108",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "108",
+      "order": 108,
+      "title": "위키드: 포 굿",
+      "date": "2025.11.19"
+    },
+    {
+      "id": "n109",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "109",
+      "order": 109,
+      "title": "주토피아 2",
+      "date": "2025.12.03"
+    },
+    {
+      "id": "n110",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "110",
+      "order": 110,
+      "title": "극장판 주술회전: 시부야사변×사멸회유",
+      "date": "2025.12.03"
+    },
+    {
+      "id": "n111",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "111",
+      "order": 111,
+      "title": "아바타: 불과 재",
+      "date": "2025.12.24"
+    },
+    {
+      "id": "n112",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "112",
+      "order": 112,
+      "title": "오늘 밤, 세계에서 이 사랑이 사라진다 해도",
+      "date": "2025.12.24"
+    },
+    {
+      "id": "n113",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "113",
+      "order": 113,
+      "title": "화양연화 특별판",
+      "date": "2025.12.31"
+    },
+    {
+      "id": "n114",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "114",
+      "order": 114,
+      "title": "스폰지밥 무비: 네모바지를 찾아서",
+      "date": "2026.01.01"
+    },
+    {
+      "id": "n115",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "115",
+      "order": 115,
+      "title": "끝이 없는 스칼렛",
+      "date": "2026.01.14"
+    },
+    {
+      "id": "n116",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "116",
+      "order": 116,
+      "title": "천공의 성 라퓨타",
+      "date": "2026.01.21"
+    },
+    {
+      "id": "n117",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "117",
+      "order": 117,
+      "title": "직장상사 길들이기",
+      "date": "2026.01.28"
+    },
+    {
+      "id": "n118",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "118",
+      "order": 118,
+      "title": "왕과 사는 남자",
+      "date": "2026.02.04"
+    },
+    {
+      "id": "n119",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "119",
+      "order": 119,
+      "title": "폭풍의 언덕",
+      "date": "2026.02.11"
+    },
+    {
+      "id": "n120",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "120",
+      "order": 120,
+      "title": "휴민트",
+      "date": "2026.02.11"
+    },
+    {
+      "id": "n121",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "121",
+      "order": 121,
+      "title": "호퍼스",
+      "date": "2026.03.04"
+    },
+    {
+      "id": "n122",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "122",
+      "order": 122,
+      "title": "프로젝트 헤일메리",
+      "date": "2026.03.18"
+    },
+    {
+      "id": "n123",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "123",
+      "order": 123,
+      "title": "네가 마지막으로 남긴 노래",
+      "date": "2026.04.01"
+    },
+    {
+      "id": "n124",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "124",
+      "order": 124,
+      "title": "특별편집판 기동전사 건담 철혈의 오펀스 우르드 헌트 -작은 도전자의 궤적-",
+      "date": "2026.04.01"
+    },
+    {
+      "id": "n125",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "125",
+      "order": 125,
+      "title": "마녀 배달부 키키",
+      "date": "2026.04.15"
+    },
+    {
+      "id": "n126",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "126",
+      "order": 126,
+      "title": "슈퍼 마리오 갤럭시",
+      "date": "2026.04.29"
+    },
+    {
+      "id": "n127",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "127",
+      "order": 127,
+      "title": "악마는 프라다를 입는다 2",
+      "date": "2026.05.06"
+    },
+    {
+      "id": "n128",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "128",
+      "order": 128,
+      "title": "마이클",
+      "date": "2026.05.13"
+    },
+    {
+      "id": "n129",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "129",
+      "order": 129,
+      "title": "신극장판 은혼: 요시와라 대염상",
+      "date": "2026.05.20"
+    },
+    {
+      "id": "n130",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "130",
+      "order": 130,
+      "title": "군체",
+      "date": "2026.05.27"
+    },
+    {
+      "id": "n131",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "131",
+      "order": 131,
+      "title": "만달로리안과 그로구",
+      "date": "2026.05.27"
+    },
+    {
+      "id": "n132",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "132",
+      "order": 132,
+      "title": "와일드 씽",
+      "date": "2026.06.03"
+    },
+    {
+      "id": "n133",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "133",
+      "order": 133,
+      "title": "디스클로저 데이",
+      "date": "2026.06.10"
+    },
+    {
+      "id": "n134",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "134",
+      "order": 134,
+      "title": "토이 스토리 5",
+      "date": "2026.06.24"
+    },
+    {
+      "id": "n135",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "135",
+      "order": 135,
+      "title": "슈퍼걸",
+      "date": "2026.06.24"
+    },
+    {
+      "id": "n136",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "136",
+      "order": 136,
+      "title": "마티 슈프림",
+      "date": "2026.07.01"
+    },
+    {
+      "id": "n137",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "137",
+      "order": 137,
+      "title": "모아나",
+      "date": "2026.07.08"
+    },
+    {
+      "id": "n138",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "138",
+      "order": 138,
+      "title": "미니언즈 & 몬스터즈",
+      "date": "2026.07.15"
+    },
+    {
+      "id": "n139",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "139",
+      "order": 139,
+      "title": "호프",
+      "date": "2026.07.15"
+    },
+    {
+      "id": "n140",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "140",
+      "order": 140,
+      "title": "스파이더맨: 브랜드 뉴 데이",
+      "date": "2026.07.29"
+    },
+    {
+      "id": "n141",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "141",
+      "order": 141,
+      "title": "오디세이",
+      "date": "2026.08.05"
+    },
+    {
+      "id": "n142",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "142",
+      "order": 142,
+      "title": "오케이 마담2",
+      "date": "2026.08.12"
+    },
+    {
+      "id": "n143",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "143",
+      "order": 143,
+      "title": "마루 밑 아리에티",
+      "date": "2026.08.19"
+    },
+    {
+      "id": "n144",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "144",
+      "order": 144,
+      "title": "오크 스트리트의 마지막 날",
+      "date": "2026.08.26"
+    },
+    {
+      "id": "n145",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "145",
+      "order": 145,
+      "title": "경주기행",
+      "date": "2026.09.02"
+    },
+    {
+      "id": "n146",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "146",
+      "order": 146,
+      "title": "싱 어게인",
+      "date": "2026.09.02"
+    },
+    {
+      "id": "n147",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "147",
+      "order": 147,
+      "title": "인턴",
+      "date": "2026.09.16"
+    },
+    {
+      "id": "n148",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "148",
+      "order": 148,
+      "title": "암살자(들)",
+      "date": "2026.09.23"
+    },
+    {
+      "id": "n149",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "149",
+      "order": 149,
+      "title": "극장판 치이카와: 인어 섬의 비밀",
+      "date": "2026.09.30"
+    },
+    {
+      "id": "n150",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "150",
+      "order": 150,
+      "title": "부활남: 더 레드",
+      "date": "2026.09.30"
+    },
+    {
+      "id": "n151",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "151",
+      "order": 151,
+      "title": "웨일폴: 고래에 먹힌 남자",
+      "date": "2026.10.14"
+    },
+    {
+      "id": "n152",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "152",
+      "order": 152,
+      "title": "전자오락수호대",
+      "date": "2026.10.14"
+    },
+    {
+      "id": "n153",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "153",
+      "order": 153,
+      "title": "클레이페이스",
+      "date": "2026.10.21"
+    },
+    {
+      "id": "n154",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "154",
+      "order": 154,
+      "title": "진격의 거인: 홍련의 화살",
+      "date": "2026.10.28"
+    },
+    {
+      "id": "n155",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "155",
+      "order": 155,
+      "title": "최종면접",
+      "date": "2026.11.04"
+    },
+    {
+      "id": "n156",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "156",
+      "order": 156,
+      "title": "폭설",
+      "date": "2026.11.18"
+    },
+    {
+      "id": "n157",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "157",
+      "order": 157,
+      "title": "슬픈 열대",
+      "date": "2026.11.25"
+    },
+    {
+      "id": "n158",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "158",
+      "order": 158,
+      "title": "진격의 거인: 자유의 날개",
+      "date": "2026.11.25"
+    },
+    {
+      "id": "n159",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "159",
+      "order": 159,
+      "title": "완벽한 초대",
+      "date": "2026.12.02"
+    },
+    {
+      "id": "n160",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "160",
+      "order": 160,
+      "title": "헥스: 마녀왕국",
+      "date": "2026.12.02"
+    },
+    {
+      "id": "n161",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "161",
+      "order": 161,
+      "title": "인사이드 르윈",
+      "date": "2026.12.09"
+    },
+    {
+      "id": "n162",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "162",
+      "order": 162,
+      "title": "듄: 파트 3",
+      "date": "2026.12.16"
+    },
+    {
+      "id": "sp1",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.1",
+      "order": 201,
+      "title": "밤낚시",
+      "date": "2024.06.14"
+    },
+    {
+      "id": "sp2",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.2",
+      "order": 202,
+      "title": "깊이 빠져 보다: 알버트",
+      "date": "2024.08.01"
+    },
+    {
+      "id": "sp3",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.3",
+      "order": 203,
+      "title": "미생: 더할 나위 없었다",
+      "date": "2024.12.20"
+    },
+    {
+      "id": "sp4",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.4",
+      "order": 204,
+      "title": "뜻밖의 순간 : 언익스펙티드 저니",
+      "date": "2025.01.24"
+    },
+    {
+      "id": "sp5",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.5",
+      "order": 205,
+      "title": "플로우",
+      "date": "2025.02.26"
+    },
+    {
+      "id": "sp6",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.6",
+      "order": 206,
+      "title": "어쩔수가없다 (SVIP)",
+      "date": "2025.09.01"
+    },
+    {
+      "id": "sp7",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.7",
+      "order": 207,
+      "title": "아티스트 배지 수집용 스페셜 TTT",
+      "date": "2025.09.01"
+    },
+    {
+      "id": "sp8",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.8",
+      "order": 208,
+      "title": "유니버설 BIG 5 패키지",
+      "date": "2026.04.23"
+    },
+    {
+      "id": "sp9",
+      "cat": "special",
+      "badge": "SPECIAL",
+      "num": "Sp.9",
+      "order": 209,
+      "title": "30주년 기념 TTT",
+      "date": "2027.01.11"
+    },
+    {
+      "id": "ice1",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "01",
+      "order": 301,
+      "title": "크레센도",
+      "date": "2023.12.20"
+    },
+    {
+      "id": "ice2",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "02",
+      "order": 302,
+      "title": "지오디 마스터피스 더 무비",
+      "date": "2024.01.10"
+    },
+    {
+      "id": "ice3",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "03",
+      "order": 303,
+      "title": "월레스와 그로밋 더 클래식 컬렉션",
+      "date": "2024.02.21"
+    },
+    {
+      "id": "ice4",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "04",
+      "order": 304,
+      "title": "에픽하이 20 더 무비",
+      "date": "2024.03.20"
+    },
+    {
+      "id": "ice5",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "05",
+      "order": 305,
+      "title": "슈가 | 어거스트 디 투어 '디-데이' 더 무비",
+      "date": "2024.04.10"
+    },
+    {
+      "id": "ice6",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "06",
+      "order": 306,
+      "title": "에스파: 월드 투어 인 시네마",
+      "date": "2024.04.10"
+    },
+    {
+      "id": "ice7",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "07",
+      "order": 307,
+      "title": "이준호 콘서트: 다시 만나는 날",
+      "date": "2024.07.24"
+    },
+    {
+      "id": "ice8",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "08",
+      "order": 308,
+      "title": "블랙핑크 월드투어 [본 핑크] 인 시네마",
+      "date": "2024.07.31"
+    },
+    {
+      "id": "ice9",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "09",
+      "order": 309,
+      "title": "임영웅│아임 히어로 더 스타디움",
+      "date": "2024.08.28"
+    },
+    {
+      "id": "ice10",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "10",
+      "order": 310,
+      "title": "레드불 T1 다큐멘터리: 함께 날아오르다",
+      "date": "2024.09.04"
+    },
+    {
+      "id": "ice11",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "11",
+      "order": 311,
+      "title": "정국: 아이 엠 스틸",
+      "date": "2024.09.18"
+    },
+    {
+      "id": "ice12",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "12",
+      "order": 312,
+      "title": "하이라이트: 라이츠 고 온 어게인 인 시네마",
+      "date": "2024.10.16"
+    },
+    {
+      "id": "ice13",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "13",
+      "order": 313,
+      "title": "백현: 론스달라이트 닷 인 시네마",
+      "date": "2024.11.27"
+    },
+    {
+      "id": "ice14",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "14",
+      "order": 314,
+      "title": "엔시티 드림 미스터리 랩: 드림 이스케이프 인 시네마",
+      "date": "2024.12.11"
+    },
+    {
+      "id": "ice15",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "15",
+      "order": 315,
+      "title": "아이유 콘서트 : 더 위닝",
+      "date": "2025.01.24"
+    },
+    {
+      "id": "ice16",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "16",
+      "order": 316,
+      "title": "에이티즈 월드 투어 [투워즈 더 라이트 : 윌 투 파워] 인 시네마",
+      "date": "2025.05.07"
+    },
+    {
+      "id": "ice17",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "17",
+      "order": 317,
+      "title": "이세계 페스티벌 2025 - 이세계아이돌 Part",
+      "date": "2025.05.17"
+    },
+    {
+      "id": "ice18",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "18",
+      "order": 318,
+      "title": "6DAYS",
+      "date": "2025.08.13"
+    },
+    {
+      "id": "ice19",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "19",
+      "order": 319,
+      "title": "원 인 어 밀리언",
+      "date": "2025.10.21"
+    },
+    {
+      "id": "ice20",
+      "cat": "icecon",
+      "badge": "ICECON",
+      "num": "20",
+      "order": 320,
+      "title": "제이홉 투어 ‘홉 온 더 스테이지’ 더 무비",
+      "date": "2025.11.12"
+    },
+    {
+      "id": "enc149",
+      "cat": "encore",
+      "badge": "ENCORE",
+      "num": "149",
+      "order": 401,
+      "title": "극장판 치이카와: 인어 섬의 비밀 (앵콜)",
+      "date": "2026.12.10"
+    },
+    {
+      "id": "koongya",
+      "cat": "encore",
+      "badge": "KOONGYA",
+      "num": "SP",
+      "order": 402,
+      "title": "That's The KOONGYA: 돌격! 쿵야 레스토랑즈",
+      "date": "2024.03.20"
+    }
+  ],
+  "posterIds": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54",
+    "n55",
+    "n56",
+    "n57",
+    "n58",
+    "n59",
+    "n60",
+    "n61",
+    "n62",
+    "n63",
+    "n64",
+    "n65",
+    "n66",
+    "n67",
+    "n68",
+    "n69",
+    "n70",
+    "n71",
+    "n72",
+    "n73",
+    "n74",
+    "n75",
+    "n76",
+    "n77",
+    "n78",
+    "n79",
+    "n80",
+    "n81",
+    "n82",
+    "n83",
+    "n84",
+    "n85",
+    "n86",
+    "n87",
+    "n88",
+    "n89",
+    "n90",
+    "n91",
+    "n92",
+    "n93",
+    "n94",
+    "n95",
+    "n96",
+    "n97",
+    "n98",
+    "n99",
+    "n100",
+    "n101",
+    "n102",
+    "n103",
+    "n104",
+    "n105",
+    "n106",
+    "n107",
+    "n108",
+    "n109",
+    "n110",
+    "n111",
+    "n112",
+    "n113",
+    "n114",
+    "n115",
+    "n116",
+    "n117",
+    "n118",
+    "n119",
+    "n120",
+    "n121",
+    "n122",
+    "n123",
+    "n124",
+    "n125",
+    "n126",
+    "n127",
+    "n128",
+    "n129",
+    "n130",
+    "n131",
+    "n132",
+    "n133",
+    "n134",
+    "n135",
+    "n136",
+    "n137",
+    "n138",
+    "n139",
+    "n140",
+    "n141",
+    "n142",
+    "n143",
+    "n144",
+    "n145",
+    "n146",
+    "n147",
+    "n148",
+    "n149",
+    "n150",
+    "n151",
+    "n152",
+    "n153",
+    "n154",
+    "n155",
+    "n156",
+    "n157",
+    "n158",
+    "n159",
+    "n160",
+    "n161",
+    "n162",
+    "sp1",
+    "sp2",
+    "sp5",
+    "sp6",
+    "ice1",
+    "ice2",
+    "ice3",
+    "ice4",
+    "ice5",
+    "ice6",
+    "ice7",
+    "ice8",
+    "ice9",
+    "ice11",
+    "ice13",
+    "ice14",
+    "ice15",
+    "ice16",
+    "ice18",
+    "ice19",
+    "ice20",
+    "enc149"
+  ]
+}
