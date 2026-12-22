@@ -1860,9 +1860,10 @@
             `;
     }
 
-    /* 포스터 주소: 이 사이트의 상대 경로 posters/<id>.jpg → 없으면 스텁 아트 */
+    /* 포스터 주소: posters/<id>.jpg → 데이터의 posterUrl(외부 주소) → 없으면 스텁 아트 */
     function posterSrcFor(item) {
       if (sitePosterIds.has(item.id)) return `posters/${encodeURIComponent(item.id)}.jpg`;
+      if (item.posterUrl) return item.posterUrl;
       return null;
     }
 
@@ -1870,7 +1871,7 @@
       const src = posterSrcFor(item);
       if (src) {
         return `<div class="poster-art has-poster">
-              <img class="poster-img" src="${escapeAttr(src)}" alt="${escapeAttr(`${item.title} 포스터`)}" loading="lazy" decoding="async" draggable="false">
+              <img class="poster-img" src="${escapeAttr(src)}" data-poster-url="${escapeAttr(item.posterUrl || "")}" alt="${escapeAttr(`${item.title} 포스터`)}" loading="lazy" decoding="async" draggable="false">
             </div>`;
       }
       return `<div class="poster-art" aria-hidden="true">${stubArtInner(item, shortBadge, year)}</div>`;
@@ -2019,6 +2020,8 @@
       /* 포스터 이미지를 못 불러오면 티켓 스텁 아트로 대체 */
       listEl.querySelectorAll(".poster-img").forEach((img) => {
         img.addEventListener("error", () => {
+          const fallback = img.dataset.posterUrl;
+          if (fallback && img.src !== fallback) { img.src = fallback; return; }
           const art = img.closest(".poster-art");
           const btn = img.closest(".ticket");
           const item = btn && ITEMS.find((x) => x.id === btn.dataset.id);
@@ -2026,7 +2029,7 @@
           art.classList.remove("has-poster");
           art.setAttribute("aria-hidden", "true");
           art.innerHTML = stubArtInner(item, shortBadgeFor(item), item.date.slice(0, 4));
-        }, { once: true });
+        });
       });
     }
 
