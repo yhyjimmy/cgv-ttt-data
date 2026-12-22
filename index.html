@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f2e7d3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f0c0b" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4130f'/%3E%3Cpath d='M16 20h32a4 4 0 0 1 4 4v5a4 4 0 0 0 0 8v5a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4v-5a4 4 0 0 0 0-8v-5a4 4 0 0 1 4-4z' fill='%23fff6e9'/%3E%3Cpath d='M26 24h5v16h-5zm7 0h5v16h-5zm7 0h5v16h-5z' fill='%239e0f10'/%3E%3C/svg%3E" />
+  <title>CGV TTT 컬렉션 도감</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* 시네마 티켓북 페이퍼 */
+      --bg: #f2e7d3;
+      --surface: #fffcf3;
+      --surface-2: #efe3cc;
+      --ink: #191310;
+      --muted: #5f5449;
+      --line: #dccfb4;
+      --line-strong: #bfae8d;
+
+      /* CGV 시그니처 크림슨 */
+      --accent: #c4140f;
+      --accent-fill: #c4140f;
+      --accent-deep: #8b0b0f;
+      --accent-soft: rgba(196, 20, 15, 0.1);
+      --on-accent: #fff6e9;
+
+      /* 극장 골드 */
+      --gold: #b8841e;
+      --gold-ink: #74540f;
+      --gold-bright: #f7dc9e;
+      --gold-bg: #fff6df;
+      --gold-border: #dfb356;
+
+      --shadow: 0 4px 14px rgba(25, 19, 16, 0.07);
+      --shadow-panel: 0 12px 18px -16px rgba(25, 19, 16, 0.55);
+      --perf-dot: rgba(116, 84, 15, 0.1);
+      --perf-strong: rgba(116, 84, 15, 0.34);
+
+      /* 보유 카드 입체감 토큰 */
+      --own-gloss: rgba(255, 255, 255, 0.5);
+      --own-gloss-mid: rgba(255, 255, 255, 0.14);
+      --own-inner-top: rgba(255, 255, 255, 0.95);
+      --own-inner-bottom: rgba(176, 128, 12, 0.16);
+      --own-bevel-1: #f0dcaa;
+      --own-bevel-2: #ddc283;
+      --own-bevel-3: #c8a454;
+      --own-lift: rgba(176, 128, 12, 0.24);
+      --own-lift-far: rgba(120, 86, 0, 0.14);
+      --own-ring: rgba(255, 255, 255, 0.55);
+      --own-poster-shadow: rgba(120, 86, 0, 0.4);
+      --own-stub-ink: 0 1px 2px rgba(0, 0, 0, 0.34);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0c0b;
+        --surface: #1a1512;
+        --surface-2: #251d18;
+        --ink: #f4ede1;
+        --muted: #b7a897;
+        --line: #362c25;
+        --line-strong: #564737;
+
+        --accent: #ff6b63;
+        --accent-fill: #b4130f;
+        --accent-deep: #6d0608;
+        --accent-soft: rgba(255, 107, 99, 0.16);
+        --on-accent: #fff6e9;
+
+        --gold: #f0c25c;
+        --gold-ink: #f0c25c;
+        --gold-bright: #f7dc9e;
+        --gold-bg: #2b2314;
+        --gold-border: #8a6a25;
+
+        --shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+        --shadow-panel: 0 14px 20px -16px rgba(0, 0, 0, 0.85);
+        --perf-dot: rgba(240, 194, 92, 0.07);
+        --perf-strong: rgba(240, 194, 92, 0.3);
+
+        --own-gloss: rgba(255, 228, 168, 0.16);
+        --own-gloss-mid: rgba(255, 228, 168, 0.05);
+        --own-inner-top: rgba(255, 228, 168, 0.18);
+        --own-inner-bottom: rgba(0, 0, 0, 0.4);
+        --own-bevel-1: #4b3b21;
+        --own-bevel-2: #3a2d19;
+        --own-bevel-3: #2a2113;
+        --own-lift: rgba(0, 0, 0, 0.55);
+        --own-lift-far: rgba(0, 0, 0, 0.4);
+        --own-ring: rgba(255, 228, 168, 0.18);
+        --own-poster-shadow: rgba(0, 0, 0, 0.65);
+        --own-stub-ink: 0 1px 2px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* overflow: clip 은 스크롤 컨테이너를 만들지 않아 sticky 가 살아 있다 */
+    @supports (overflow: clip) {
+      html,
+      body {
+        overflow-x: clip;
+      }
+    }
+
+    body {
+      padding: 12px 12px calc(30px + env(safe-area-inset-bottom));
+      /* 은은한 필름 퍼포레이션 도트 */
+      background-image: radial-gradient(circle, var(--perf-dot) 0 1.4px, transparent 1.5px);
+      background-size: 22px 22px;
+      background-position: 0 0;
+      background-repeat: repeat;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ───────── 시네마 티켓 헤더 ───────── */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      margin-bottom: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      color: var(--on-accent);
+      background:
+        radial-gradient(125% 95% at 10% -10%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(162deg, #d91e18 0%, #b8151a 48%, #8b0b0f 100%);
+      border: 1px solid var(--accent-deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 233, 200, 0.26),
+        0 1px 0 #78090d,
+        0 12px 24px -16px rgba(139, 11, 15, 0.85);
+    }
+
+    /* 상영관 마키 전구 줄 */
+    .hero-strip {
+      height: 14px;
+      background-color: rgba(84, 5, 7, 0.55);
+      background-image: radial-gradient(circle, var(--gold-bright) 0 1.6px, rgba(242, 205, 126, 0) 1.9px);
+      background-size: 16px 14px;
+      background-position: 8px 50%;
+      background-repeat: repeat-x;
+      opacity: 0.92;
+    }
+
+    /* 아래쪽 티켓 펀칭 */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 8px;
+      background-image: radial-gradient(circle at 50% 100%, var(--bg) 0 3.6px, transparent 4px);
+      background-size: 17px 8px;
+      background-repeat: repeat-x;
+      pointer-events: none;
+    }
+
+    .hero-body {
+      padding: 13px 16px 17px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .ticket-mark {
+      width: 30px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--gold-bright);
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+    }
+
+    .brand-tag {
+      font-family: "Barlow Condensed", "JetBrains Mono", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(60, 4, 6, 0.34);
+      border: 1px solid rgba(242, 205, 126, 0.3);
+      border-radius: 4px;
+      padding: 3px 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-screen {
+      flex-shrink: 0;
+      font-family: "Barlow Condensed", "JetBrains Mono", sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(60, 4, 6, 0.34);
+      border: 1px solid rgba(242, 205, 126, 0.3);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    h1 {
+      margin: 9px 0 0;
+      font-family: "Black Han Sans", "Pretendard", sans-serif;
+      font-size: clamp(21px, 6.2vw, 28px);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--on-accent);
+      text-shadow: 0 1px 0 rgba(84, 5, 7, 0.45);
+      word-break: keep-all;
+    }
+
+    .subtitle {
+      display: inline-block;
+      margin: 7px 0 0;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(60, 4, 6, 0.34);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--on-accent);
+      word-break: keep-all;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 13px;
+    }
+
+    .stat-box {
+      background: rgba(60, 4, 6, 0.34);
+      border: 1px solid rgba(242, 205, 126, 0.28);
+      border-radius: 9px;
+      padding: 8px 6px 7px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--gold-bright);
+      word-break: keep-all;
+    }
+
+    .stat-val {
+      display: block;
+      margin-top: 3px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--on-accent);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-val.accent {
+      color: var(--gold-bright);
+    }
+
+    .progress-wrap {
+      margin-top: 13px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .ph-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--on-accent);
+    }
+
+    .ph-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--on-accent);
+    }
+
+    /* 필름 프레임 느낌의 예매율 바 */
+    .progress-bar {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(38, 2, 4, 0.62);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(242, 205, 126, 0.3);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(84, 5, 7, 0.16) 0 1px, transparent 1px 9px),
+        linear-gradient(90deg, #f7dc9e 0%, #f2cd7e 45%, #dfa93a 100%);
+      box-shadow: 0 0 8px rgba(242, 205, 126, 0.45);
+      transition: width 0.25s ease;
+    }
+
+    .progress-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      font-family: "Barlow Condensed", "JetBrains Mono", sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--on-accent);
+    }
+
+    /* ───────── 예매 창구 (sticky 필터) ───────── */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -12px;
+      padding: 9px 12px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-panel);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      box-shadow: inset 0 1px 2px rgba(25, 19, 16, 0.06);
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: inset 0 1px 2px rgba(25, 19, 16, 0.06), 0 0 0 2px var(--accent-soft);
+    }
+
+    .sort-btn {
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sort-btn:active {
+      background: var(--accent-soft);
+    }
+
+    .tabs-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 7px;
+      margin-bottom: -2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* 예매 스텁 · 관람 등급 배지 느낌의 칩 */
+    .pill {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: inset 0 -2px 0 rgba(25, 19, 16, 0.05);
+    }
+
+    .pill.active {
+      background: var(--accent-fill);
+      border-color: var(--accent-deep);
+      color: var(--on-accent);
+      box-shadow:
+        inset 0 0 0 1px rgba(242, 205, 126, 0.35),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.18),
+        0 3px 8px -4px rgba(139, 11, 15, 0.7);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 8px;
+      margin-top: 3px;
+    }
+
+    .status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .mini-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-pill.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(25, 19, 16, 0.14), inset 0 0 0 1px var(--line-strong);
+    }
+
+    .count-note {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* ───────── 티켓 그리드 ───────── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .section-divider {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 2px 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold-ink);
+    }
+
+    .section-divider::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      background: var(--accent-fill);
+      transform: rotate(45deg);
+    }
+
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 0;
+      border-top: 1px dashed var(--line-strong);
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .ticket {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      width: 100%;
+      min-width: 0;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      overflow: hidden;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      /* 길게 누르기: 스크롤은 살리고 글자 선택·이미지 저장 메뉴는 막는다 */
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      touch-action: manipulation;
+    }
+
+    .ticket > * {
+      pointer-events: none;
+    }
+
+    .ticket:active {
+      transform: scale(0.985);
+    }
+
+    /* 보유 카드: 살짝 떠 있는 두께감 있는 티켓 */
+    .ticket.owned {
+      opacity: 1;
+      color: var(--ink);
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(135deg, var(--gold-bg) 0%, var(--surface) 100%);
+      border: 1px solid var(--gold-border);
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 var(--own-inner-top),
+        inset 0 -3px 6px -3px var(--own-inner-bottom),
+        0 1px 0 var(--own-bevel-1),
+        0 2px 0 var(--own-bevel-2),
+        0 3px 0 var(--own-bevel-3),
+        0 6px 10px -3px var(--own-lift),
+        0 12px 22px -8px var(--own-lift-far);
+    }
+
+    /* 상단 광택 (라미네이팅된 카드의 하이라이트) */
+    .ticket.owned::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(
+        180deg,
+        var(--own-gloss) 0%,
+        var(--own-gloss-mid) 48%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ticket.owned:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          inset 0 1px 0 var(--own-inner-top),
+          inset 0 -3px 6px -3px var(--own-inner-bottom),
+          0 1px 0 var(--own-bevel-1),
+          0 2px 0 var(--own-bevel-2),
+          0 4px 0 var(--own-bevel-3),
+          0 9px 14px -4px var(--own-lift),
+          0 16px 28px -10px var(--own-lift-far);
+      }
+    }
+
+    /* 눌렀을 때는 바닥으로 내려앉는 피드백 (hover 보다 뒤에 두어 눌림이 이기게) */
+    .ticket.owned:active {
+      transform: translateY(1px) scale(0.992);
+      box-shadow:
+        inset 0 1px 0 var(--own-inner-top),
+        inset 0 -2px 5px -3px var(--own-inner-bottom),
+        0 1px 0 var(--own-bevel-1),
+        0 2px 4px -1px var(--own-lift);
+    }
+
+    /* ───────── 꾹 눌러 해제 피드백 ───────── */
+    /* 누르고 있는 동안 살짝 눌리는 손맛 */
+    .ticket.pressing {
+      transform: scale(0.975);
+    }
+
+    .ticket.owned.pressing {
+      transform: translateY(1px) scale(0.975);
+      box-shadow:
+        inset 0 1px 0 var(--own-inner-top),
+        inset 0 -3px 6px -3px var(--own-inner-bottom),
+        0 1px 0 var(--own-bevel-1),
+        0 2px 5px -1px var(--own-lift);
+    }
+
+    /* 500ms 동안 차오르는 해제 게이지 (티켓 하단 골드 라인) */
+    .hold-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      z-index: 4;
+      border-radius: 0 0 2px 2px;
+      background: linear-gradient(90deg, var(--gold-border) 0%, #f2cd7e 55%, var(--gold-bright) 100%);
+      box-shadow: 0 0 7px rgba(247, 220, 158, 0.75), 0 -1px 3px rgba(184, 132, 30, 0.5);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ticket.owned.pressing .hold-bar {
+      opacity: 1;
+      animation: holdFill 0.5s linear forwards;
+    }
+
+    @keyframes holdFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* 보유 티켓을 짧게 탭했을 때: 풀리지 않고 살짝 흔들리며 안내 */
+    .ticket.wiggle {
+      animation: ticketWiggle 0.34s ease;
+    }
+
+    @keyframes ticketWiggle {
+      0%, 100% { transform: translateY(-2px) rotate(0deg); }
+      32% { transform: translateY(-2px) rotate(-0.75deg); }
+      68% { transform: translateY(-2px) rotate(0.6deg); }
+    }
+
+    .ticket.just-released {
+      animation: unlockFlash 0.46s ease;
+    }
+
+    @keyframes unlockFlash {
+      0% {
+        box-shadow: 0 0 0 2px var(--gold-border), 0 0 16px 4px rgba(247, 220, 158, 0.6);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 0, 0, 0);
+      }
+    }
+
+    /* 안내 토스트 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 60;
+      max-width: min(92vw, 430px);
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: #1b1410;
+      color: #fff4e2;
+      border: 1px solid rgba(247, 220, 158, 0.34);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      word-break: keep-all;
+      box-shadow: 0 8px 22px rgba(25, 19, 16, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .toast {
+        background: #f7ead6;
+        color: #1b1410;
+        border-color: rgba(139, 11, 15, 0.22);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    .stub {
+      position: relative;
+      flex-shrink: 0;
+      width: 66px;
+      padding: 8px 5px;
+      border-right: 1.5px dashed rgba(255, 255, 255, 0.35);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: var(--stub-bg, #c81e24);
+      filter: grayscale(100%) opacity(0.38);
+      transition: filter 0.15s ease;
+    }
+
+    .ticket.owned .stub {
+      filter: none;
+    }
+
+    /* 광택 아래에서도 스텁 글자가 또렷하게 */
+    .ticket.owned .stub-cat,
+    .ticket.owned .stub-num,
+    .ticket.owned .stub-year {
+      text-shadow: var(--own-stub-ink);
+    }
+
+    .stub::before,
+    .stub::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      z-index: 2;
+    }
+
+    .stub::before {
+      top: -7px;
+    }
+
+    .stub::after {
+      bottom: -7px;
+    }
+
+    .ticket.owned .stub::before,
+    .ticket.owned .stub::after {
+      border-color: var(--gold-border);
+    }
+
+    .ticket[data-theme="y2023"] { --stub-bg: linear-gradient(160deg, #b91c1c, #dc2626); }
+    .ticket[data-theme="y2024"] { --stub-bg: linear-gradient(160deg, #1e3a8a, #2563eb); }
+    .ticket[data-theme="y2025"] { --stub-bg: linear-gradient(160deg, #0f766e, #059669); }
+    .ticket[data-theme="y2026"] { --stub-bg: linear-gradient(160deg, #6d28d9, #9333ea); }
+    .ticket[data-theme="special"] { --stub-bg: linear-gradient(160deg, #b45309, #d97706); }
+    .ticket[data-theme="icecon"] { --stub-bg: linear-gradient(160deg, #1e1b4b, #4338ca); }
+    .ticket[data-theme="encore"] { --stub-bg: linear-gradient(160deg, #be185d, #e11d48); }
+
+    .stub-cat {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      opacity: 0.88;
+      text-transform: uppercase;
+    }
+
+    .stub-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .stub-year {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      opacity: 0.78;
+      margin-top: 3px;
+    }
+
+    .ticket-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+    }
+
+    /* 포스터 자리: 오프라인 영화관 티켓 스텁 아트 (카테고리별 포인트 컬러) */
+    .poster-art {
+      --art-a: #c81e24;
+      --art-b: #7c0a0d;
+      position: relative;
+      flex-shrink: 0;
+      width: 46px;
+      height: 60px;
+      padding: 5px 2px 4px;
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: #fff8ec;
+      background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 46%),
+        linear-gradient(160deg, var(--art-a) 0%, var(--art-b) 100%);
+      border: 1px solid rgba(255, 232, 190, 0.4);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      filter: grayscale(100%) opacity(0.5);
+      transition: filter 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /* 은은한 필름 펀치 도트 */
+    .poster-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0 1px, transparent 1.2px);
+      background-size: 8px 8px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* 아래쪽 절취선 */
+    .poster-art::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      bottom: 15px;
+      border-top: 1px dashed rgba(255, 248, 236, 0.55);
+      pointer-events: none;
+    }
+
+    .art-badge,
+    .art-num,
+    .art-year {
+      position: relative;
+      z-index: 1;
+      display: block;
+      max-width: 100%;
+      font-family: "JetBrains Mono", monospace;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .art-badge {
+      font-size: 7px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
+
+    .art-num {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .art-year {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    .ticket[data-cat="regular"] .poster-art { --art-a: #c81e24; --art-b: #7c0a0d; }
+    .ticket[data-cat="special"] .poster-art { --art-a: #d0912a; --art-b: #6f4407; }
+    .ticket[data-cat="icecon"] .poster-art { --art-a: #4b46c9; --art-b: #1c1957; }
+    .ticket[data-cat="encore"] .poster-art { --art-a: #d62a66; --art-b: #76102f; }
+
+    .ticket.owned .poster-art {
+      filter: none;
+      border-color: var(--gold-border);
+      box-shadow:
+        0 0 0 1px var(--own-ring),
+        0 3px 6px var(--own-poster-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* 실제 포스터가 들어간 카드: 액자 가득 채우고, 미보유는 흑백 */
+    .poster-art.has-poster {
+      padding: 0;
+      background: #14100e;
+      filter: grayscale(1) opacity(0.55);
+    }
+
+    .poster-art.has-poster::before,
+    .poster-art.has-poster::after {
+      display: none;
+    }
+
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    .ticket.owned .poster-art.has-poster {
+      filter: none;
+    }
+
+    .ticket-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ticket-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      word-break: keep-all;
+      line-height: 1.32;
+      transition: color 0.15s ease;
+    }
+
+    .ticket.owned .ticket-title {
+      color: var(--ink);
+    }
+
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .ticket-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .barcode {
+      height: 10px;
+      width: 38px;
+      opacity: 0.28;
+      background: repeating-linear-gradient(
+        90deg,
+        currentColor 0 1.5px,
+        transparent 1.5px 3.5px,
+        currentColor 3.5px 4.5px,
+        transparent 4.5px 7px
+      );
+    }
+
+    .stamp {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 52px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--line-strong);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .ticket.owned .stamp {
+      border: 1.5px solid var(--gold-border);
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.32);
+      transform: rotate(-4deg);
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.75); }
+      65% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 34px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed var(--line-strong);
+    }
+
+    /* 페이지 끝 필름 펀칭 */
+    .film-foot {
+      margin: 22px auto 0;
+      height: 14px;
+      max-width: 340px;
+      background-image: radial-gradient(circle, var(--perf-strong) 0 2px, transparent 2.4px);
+      background-size: 18px 14px;
+      background-position: 9px 50%;
+      background-repeat: repeat-x;
+      opacity: 0.85;
+    }
+
+    /* ───────── 데이터 패치 (GitHub 원격 목록) ───────── */
+    .patch-bar {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .patch-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .patch-open:active { transform: scale(0.97); }
+
+    .patch-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      flex-shrink: 0;
+    }
+
+    .patch-dot.on {
+      background: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+    }
+
+    body.sheet-lock { overflow: hidden; }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(12, 8, 6, 0.55);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .sheet-backdrop[hidden] { display: none; }
+    .sheet-backdrop.open { opacity: 1; }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.35);
+      transform: translateY(20px);
+      transition: transform 0.18s ease;
+    }
+
+    .sheet-backdrop.open .sheet { transform: translateY(0); }
+
+    @media (min-width: 640px) {
+      .sheet-backdrop { align-items: center; }
+      .sheet {
+        border-bottom: 1px solid var(--line);
+        border-radius: 18px;
+        padding-bottom: 18px;
+      }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .sheet-desc {
+      margin: 4px 0 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .sheet-desc b { color: var(--ink); }
+
+    .sheet-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-ink);
+      letter-spacing: 0.02em;
+      margin: 12px 0 4px;
+    }
+
+    .sheet-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11.5px;
+    }
+
+    .sheet-input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .sheet-textarea {
+      height: auto;
+      min-height: 74px;
+      padding: 8px 10px;
+      line-height: 1.45;
+      resize: vertical;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .sheet-hint {
+      margin: 5px 0 10px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+      margin: 4px 0 12px;
+    }
+
+    .patch-btn {
+      flex: 1;
+      height: 38px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .patch-btn:active { transform: scale(0.985); }
+    .patch-btn.primary {
+      background: var(--accent-fill);
+      border-color: var(--accent-fill);
+      color: var(--on-accent);
+    }
+    .patch-btn:disabled { opacity: 0.55; cursor: default; }
+
+    .patch-status {
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: grid;
+      gap: 5px;
+      background: var(--surface-2);
+    }
+
+    .patch-status-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .patch-status-row strong {
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .sheet-msg {
+      margin: 8px 0 0;
+      min-height: 16px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .sheet-msg.ok { color: #15803d; }
+    .sheet-msg.error { color: var(--accent); }
+    .sheet-msg.busy { color: var(--gold-ink); }
+
+    @media (prefers-color-scheme: dark) {
+      .sheet-msg.ok { color: #4ade80; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill,
+      .ticket,
+      .poster-art,
+      .stub,
+      .stamp,
+      .toast,
+      .sheet-backdrop,
+      .sheet,
+      .patch-btn,
+      .patch-open {
+        transition: none;
+      }
+
+      .ticket.owned .stamp,
+      .ticket.wiggle,
+      .ticket.just-released {
+        animation: none;
+      }
+
+      .ticket.owned.pressing .hold-bar {
+        animation: none;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-strip" aria-hidden="true"></div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <div class="hero-mark">
+            <svg class="ticket-mark" viewBox="0 0 40 26" aria-hidden="true" focusable="false">
+              <path d="M7 3H33A3 3 0 0 1 36 6V9.7A2.6 2.6 0 0 0 36 15.3V20A3 3 0 0 1 33 23H7A3 3 0 0 1 4 20V15.3A2.6 2.6 0 0 0 4 9.7V6A3 3 0 0 1 7 3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M12.4 3.4V22.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.8 2.2" opacity="0.7" />
+              <path d="M17.4 10.4H30.4M17.4 13.8H26.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.9" />
+            </svg>
+            <span class="brand-tag">That's The Ticket</span>
+          </div>
+          <span class="hero-screen">Screen 01</span>
+        </div>
+
+        <h1>CGV TTT 컬렉션 도감</h1>
+        <p class="subtitle" id="hero-subtitle">2023.09.27 ~ 2026.12.16 기준 · 탭하면 체크, 길게 누르면 해제</p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label" id="stat-regular-label">정규 (1~162)</span>
+            <span class="stat-val" id="stat-regular">0 / 162</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">외전·스페셜·ICE</span>
+            <span class="stat-val" id="stat-extra">0 / 30</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">전체 수집률</span>
+            <span class="stat-val accent" id="stat-pct">0.0%</span>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span class="ph-label">수집 예매율</span>
+            <span class="ph-val" id="progress-pct">0.0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-foot">
+            <span>Admit One</span>
+            <span id="hero-total">TTT 193</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="search" class="search-input" type="search" placeholder="제목 · 번호 · 연도 검색" />
+        <button id="sort-btn" class="sort-btn" type="button">번호순</button>
+      </div>
+
+      <div class="tabs-strip" id="cat-tabs">
+        <button class="pill active" data-cat="all" type="button">전체 (193)</button>
+        <button class="pill" data-cat="regular" type="button">정규 (162)</button>
+        <button class="pill" data-cat="special" type="button">스페셜 (9)</button>
+        <button class="pill" data-cat="icecon" type="button">ICECON (20)</button>
+        <button class="pill" data-cat="encore" type="button">앵콜·쿵야 (2)</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="status-group" id="status-tabs">
+          <button class="mini-pill active" data-status="all" type="button">모두</button>
+          <button class="mini-pill" data-status="owned" type="button">보유</button>
+          <button class="mini-pill" data-status="missing" type="button">미보유</button>
+        </div>
+        <span class="count-note" id="showing-count">193개 표시</span>
+      </div>
+    </section>
+
+    <main id="list" class="grid"></main>
+
+    <div class="film-foot" aria-hidden="true"></div>
+
+    <div class="patch-bar">
+      <button id="backup-open" class="patch-open" type="button" aria-haspopup="dialog" aria-controls="backup-sheet">
+        <span class="patch-dot" id="backup-dot" aria-hidden="true"></span>
+        <span id="backup-open-label">보유 백업 · 저장 안내</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="backup-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="backup-title">보유 백업 · 저장 안내</h2>
+        <button class="sheet-close" id="backup-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <p class="sheet-desc">
+        보유 체크는 <b>이 사이트 주소(https://yhyjimmy.github.io/cgv-ttt-data/)</b>의 브라우저·앱 저장소에만 저장돼요.
+        앱을 지우거나 인터넷 사용 기록을 정리하면 사라지니, 가끔 아래에서 백업 코드를 만들어 안전한 곳에 두세요.
+      </p>
+
+      <div class="patch-status">
+        <div class="patch-status-row"><span>현재 목록</span><strong id="site-count">193종</strong></div>
+        <div class="patch-status-row"><span>보유</span><strong id="owned-count">0종</strong></div>
+        <div class="patch-status-row"><span>목록 버전</span><strong id="site-version">기본 v1</strong></div>
+        <div class="patch-status-row"><span>마지막 백업</span><strong id="backup-last">없음</strong></div>
+      </div>
+
+      <label class="sheet-label" for="backup-text">백업 코드</label>
+      <textarea id="backup-text" class="sheet-input sheet-textarea" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="‘백업 코드 만들기’를 누르면 여기에 보유 목록이 나와요. 복원할 때는 백업 코드를 붙여넣고 ‘이 코드로 복원’을 누르세요."></textarea>
+      <p class="sheet-hint">코드에는 항목 id만 들어 있고 이름·전화번호 같은 개인정보는 전혀 없어요. 새 TTT·디자인 수정은 GitHub에 올리는 즉시 앱을 다시 열 때 반영됩니다.</p>
+
+      <div class="sheet-actions">
+        <button id="backup-make" class="patch-btn" type="button">백업 코드 만들기</button>
+        <button id="backup-copy" class="patch-btn" type="button">복사하기</button>
+      </div>
+      <div class="sheet-actions">
+        <button id="backup-paste" class="patch-btn" type="button">붙여넣기</button>
+        <button id="backup-restore" class="patch-btn primary" type="button">이 코드로 복원</button>
+      </div>
+      <p class="sheet-msg" id="backup-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const BUNDLED_ITEMS = [
+      // Regular 1 ~ 162
+      { id: "n1", cat: "regular", badge: "TTT", num: "001", order: 1, title: "천박사 퇴마 연구소: 설경의 비밀", date: "2023.09.27" },
+      { id: "n2", cat: "regular", badge: "TTT", num: "002", order: 2, title: "거미집", date: "2023.09.28" },
+      { id: "n3", cat: "regular", badge: "TTT", num: "003", order: 3, title: "1947 보스톤", date: "2023.09.29" },
+      { id: "n4", cat: "regular", badge: "TTT", num: "004", order: 4, title: "화란", date: "2023.10.11" },
+      { id: "n5", cat: "regular", badge: "TTT", num: "005", order: 5, title: "블루 자이언트", date: "2023.10.18" },
+      { id: "n6", cat: "regular", badge: "TTT", num: "006", order: 6, title: "그대들은 어떻게 살 것인가", date: "2023.10.25" },
+      { id: "n7", cat: "regular", badge: "TTT", num: "007", order: 7, title: "괴물", date: "2023.11.29" },
+      { id: "n8", cat: "regular", badge: "TTT", num: "008", order: 8, title: "나폴레옹", date: "2023.12.06" },
+      { id: "n9", cat: "regular", badge: "TTT", num: "009", order: 9, title: "노량: 죽음의 바다", date: "2023.12.20" },
+      { id: "n10", cat: "regular", badge: "TTT", num: "010", order: 10, title: "아쿠아맨과 로스트 킹덤", date: "2023.12.20" },
+      { id: "n11", cat: "regular", badge: "TTT", num: "011", order: 11, title: "위시", date: "2024.01.03" },
+      { id: "n12", cat: "regular", badge: "TTT", num: "012", order: 12, title: "스즈메의 문단속", date: "2024.01.10" },
+      { id: "n13", cat: "regular", badge: "TTT", num: "013", order: 13, title: "상견니", date: "2024.01.25" },
+      { id: "n14", cat: "regular", badge: "TTT", num: "014", order: 14, title: "웡카", date: "2024.01.31" },
+      { id: "n15", cat: "regular", badge: "TTT", num: "015", order: 15, title: "귀멸의 칼날: 인연의 기적, 그리고 합동 강화 훈련으로", date: "2024.02.14" },
+      { id: "n16", cat: "regular", badge: "TTT", num: "016", order: 16, title: "파묘", date: "2024.02.22" },
+      { id: "n17", cat: "regular", badge: "TTT", num: "017", order: 17, title: "듄: 파트 2", date: "2024.02.28" },
+      { id: "n18", cat: "regular", badge: "TTT", num: "018", order: 18, title: "패스트 라이브즈", date: "2024.03.06" },
+      { id: "n19", cat: "regular", badge: "TTT", num: "019", order: 19, title: "메이 디셈버", date: "2024.03.13" },
+      { id: "n20", cat: "regular", badge: "TTT", num: "020", order: 20, title: "극장판 스파이 패밀리 코드: 화이트", date: "2024.03.20" },
+      { id: "n21", cat: "regular", badge: "TTT", num: "021", order: 21, title: "고질라 X 콩: 뉴 엠파이어", date: "2024.03.27" },
+      { id: "n22", cat: "regular", badge: "TTT", num: "022", order: 22, title: "기동전사 건담 SEED FREEDOM", date: "2024.04.03" },
+      { id: "n23", cat: "regular", badge: "TTT", num: "023", order: 23, title: "유미의 세포들 더 무비", date: "2024.04.03" },
+      { id: "n24", cat: "regular", badge: "TTT", num: "024", order: 24, title: "쿵푸팬더 4", date: "2024.04.10" },
+      { id: "n25", cat: "regular", badge: "TTT", num: "025", order: 25, title: "챌린저스", date: "2024.04.24" },
+      { id: "n26", cat: "regular", badge: "TTT", num: "026", order: 26, title: "혹성탈출: 새로운 시대", date: "2024.05.08" },
+      { id: "n27", cat: "regular", badge: "TTT", num: "027", order: 27, title: "가필드 더 무비", date: "2024.05.15" },
+      { id: "n28", cat: "regular", badge: "TTT", num: "028", order: 28, title: "극장판 하이큐!! 쓰레기장의 결전", date: "2024.05.15" },
+      { id: "n29", cat: "regular", badge: "TTT", num: "029", order: 29, title: "청춘 18X2 너에게로 이어지는 길", date: "2024.05.22" },
+      { id: "n30", cat: "regular", badge: "TTT", num: "030", order: 30, title: "퓨리오사: 매드맥스 사가", date: "2024.05.22" },
+      { id: "n31", cat: "regular", badge: "TTT", num: "031", order: 31, title: "설계자", date: "2024.05.29" },
+      { id: "n32", cat: "regular", badge: "TTT", num: "032", order: 32, title: "원더랜드", date: "2024.06.05" },
+      { id: "n33", cat: "regular", badge: "TTT", num: "033", order: 33, title: "인사이드 아웃 2", date: "2024.06.12" },
+      { id: "n34", cat: "regular", badge: "TTT", num: "034", order: 34, title: "하이재킹", date: "2024.06.21" },
+      { id: "n35", cat: "regular", badge: "TTT", num: "035", order: 35, title: "콰이어트 플레이스: 첫째 날", date: "2024.06.26" },
+      { id: "n36", cat: "regular", badge: "TTT", num: "036", order: 36, title: "데드풀과 울버린", date: "2024.07.24" },
+      { id: "n37", cat: "regular", badge: "TTT", num: "037", order: 37, title: "슈퍼배드 4", date: "2024.07.24" },
+      { id: "n38", cat: "regular", badge: "TTT", num: "038", order: 38, title: "파일럿", date: "2024.07.31" },
+      { id: "n39", cat: "regular", badge: "TTT", num: "039", order: 39, title: "에이리언: 로물루스", date: "2024.08.14" },
+      { id: "n40", cat: "regular", badge: "TTT", num: "040", order: 40, title: "행복의 나라", date: "2024.08.14" },
+      { id: "n41", cat: "regular", badge: "TTT", num: "041", order: 41, title: "안녕, 할부지", date: "2024.09.04" },
+      { id: "n42", cat: "regular", badge: "TTT", num: "042", order: 42, title: "러빙 빈센트", date: "2024.09.05" },
+      { id: "n43", cat: "regular", badge: "TTT", num: "043", order: 43, title: "베테랑2", date: "2024.09.13" },
+      { id: "n44", cat: "regular", badge: "TTT", num: "044", order: 44, title: "극장총집편 봇치 더 록! 후편", date: "2024.09.25" },
+      { id: "n45", cat: "regular", badge: "TTT", num: "045", order: 45, title: "트랜스포머 ONE", date: "2024.09.25" },
+      { id: "n46", cat: "regular", badge: "TTT", num: "046", order: 46, title: "조커: 폴리 아 되", date: "2024.10.01" },
+      { id: "n47", cat: "regular", badge: "TTT", num: "047", order: 47, title: "너의 색", date: "2024.10.12" },
+      { id: "n48", cat: "regular", badge: "TTT", num: "048", order: 48, title: "베놈: 라스트 댄스", date: "2024.10.23" },
+      { id: "n49", cat: "regular", badge: "TTT", num: "049", order: 49, title: "날씨의 아이", date: "2024.10.30" },
+      { id: "n50", cat: "regular", badge: "TTT", num: "050", order: 50, title: "글래디에이터 II", date: "2024.11.13" },
+      { id: "n51", cat: "regular", badge: "TTT", num: "051", order: 51, title: "사흘", date: "2024.11.14" },
+      { id: "n52", cat: "regular", badge: "TTT", num: "052", order: 52, title: "위키드", date: "2024.11.20" },
+      { id: "n53", cat: "regular", badge: "TTT", num: "053", order: 53, title: "모아나 2", date: "2024.11.27" },
+      { id: "n54", cat: "regular", badge: "TTT", num: "054", order: 54, title: "나 혼자만 레벨업 -리어웨이크닝-", date: "2024.11.28" },
+      { id: "n55", cat: "regular", badge: "TTT", num: "055", order: 55, title: "서브스턴스", date: "2024.12.11" },
+      { id: "n56", cat: "regular", badge: "TTT", num: "056", order: 56, title: "극장판 주술회전 0", date: "2024.12.11" },
+      { id: "n57", cat: "regular", badge: "TTT", num: "057", order: 57, title: "무파사: 라이온 킹", date: "2024.12.18" },
+      { id: "n58", cat: "regular", badge: "TTT", num: "058", order: 58, title: "하얼빈", date: "2024.12.24" },
+      { id: "n59", cat: "regular", badge: "TTT", num: "059", order: 59, title: "시빌 워: 분열의 시대", date: "2024.12.31" },
+      { id: "n60", cat: "regular", badge: "TTT", num: "060", order: 60, title: "수퍼 소닉 3", date: "2025.01.01" },
+      { id: "n61", cat: "regular", badge: "TTT", num: "061", order: 61, title: "페라리", date: "2025.01.08" },
+      { id: "n62", cat: "regular", badge: "TTT", num: "062", order: 62, title: "히트맨2", date: "2025.01.24" },
+      { id: "n63", cat: "regular", badge: "TTT", num: "063", order: 63, title: "검은 수녀들", date: "2025.01.24" },
+      { id: "n64", cat: "regular", badge: "TTT", num: "064", order: 64, title: "극장판 쿠로코의 농구 라스트 게임", date: "2025.02.05" },
+      { id: "n65", cat: "regular", badge: "TTT", num: "065", order: 65, title: "캡틴 아메리카: 브레이브 뉴 월드", date: "2025.02.12" },
+      { id: "n66", cat: "regular", badge: "TTT", num: "066", order: 66, title: "컴플리트 언노운", date: "2025.02.26" },
+      { id: "n67", cat: "regular", badge: "TTT", num: "067", order: 67, title: "미키 17", date: "2025.02.28" },
+      { id: "n68", cat: "regular", badge: "TTT", num: "068", order: 68, title: "위플래쉬", date: "2025.03.12" },
+      { id: "n69", cat: "regular", badge: "TTT", num: "069", order: 69, title: "백설공주", date: "2025.03.19" },
+      { id: "n70", cat: "regular", badge: "TTT", num: "070", order: 70, title: "승부", date: "2025.03.26" },
+      { id: "n71", cat: "regular", badge: "TTT", num: "071", order: 71, title: "베러맨", date: "2025.04.09" },
+      { id: "n72", cat: "regular", badge: "TTT", num: "072", order: 72, title: "아마추어", date: "2025.04.09" },
+      { id: "n73", cat: "regular", badge: "TTT", num: "073", order: 73, title: "썬더볼츠*", date: "2025.04.30" },
+      { id: "n74", cat: "regular", badge: "TTT", num: "074", order: 74, title: "파과", date: "2025.04.30" },
+      { id: "n75", cat: "regular", badge: "TTT", num: "075", order: 75, title: "괴수 8호: 미션 리컨", date: "2025.05.07" },
+      { id: "n76", cat: "regular", badge: "TTT", num: "076", order: 76, title: "바이러스", date: "2025.05.07" },
+      { id: "n77", cat: "regular", badge: "TTT", num: "077", order: 77, title: "극장판 귀멸의 칼날: 무한열차편", date: "2025.05.10" },
+      { id: "n78", cat: "regular", badge: "TTT", num: "078", order: 78, title: "미션 임파서블: 파이널 레코닝", date: "2025.05.17" },
+      { id: "n79", cat: "regular", badge: "TTT", num: "079", order: 79, title: "릴로 & 스티치", date: "2025.05.21" },
+      { id: "n80", cat: "regular", badge: "TTT", num: "080", order: 80, title: "소주전쟁", date: "2025.05.30" },
+      { id: "n81", cat: "regular", badge: "TTT", num: "081", order: 81, title: "드래곤 길들이기", date: "2025.06.06" },
+      { id: "n82", cat: "regular", badge: "TTT", num: "082", order: 82, title: "인생은 아름다워", date: "2025.06.11" },
+      { id: "n83", cat: "regular", badge: "TTT", num: "083", order: 83, title: "엘리오", date: "2025.06.18" },
+      { id: "n84", cat: "regular", badge: "TTT", num: "084", order: 84, title: "퀴어", date: "2025.06.20" },
+      { id: "n85", cat: "regular", badge: "TTT", num: "085", order: 85, title: "바람계곡의 나우시카", date: "2025.06.25" },
+      { id: "n86", cat: "regular", badge: "TTT", num: "086", order: 86, title: "F1 더 무비", date: "2025.06.25" },
+      { id: "n87", cat: "regular", badge: "TTT", num: "087", order: 87, title: "쥬라기 월드: 새로운 시작", date: "2025.07.02" },
+      { id: "n88", cat: "regular", badge: "TTT", num: "088", order: 88, title: "슈퍼맨", date: "2025.07.09" },
+      { id: "n89", cat: "regular", badge: "TTT", num: "089", order: 89, title: "전지적 독자 시점", date: "2025.07.23" },
+      { id: "n90", cat: "regular", badge: "TTT", num: "090", order: 90, title: "판타스틱 4: 새로운 출발", date: "2025.07.24" },
+      { id: "n91", cat: "regular", badge: "TTT", num: "091", order: 91, title: "좀비딸", date: "2025.07.30" },
+      { id: "n92", cat: "regular", badge: "TTT", num: "092", order: 92, title: "발레리나", date: "2025.08.06" },
+      { id: "n93", cat: "regular", badge: "TTT", num: "093", order: 93, title: "스머프", date: "2025.08.06" },
+      { id: "n94", cat: "regular", badge: "TTT", num: "094", order: 94, title: "극장판 귀멸의 칼날: 무한성편", date: "2025.08.25" },
+      { id: "n95", cat: "regular", badge: "TTT", num: "095", order: 95, title: "첫사랑 엔딩", date: "2025.08.27" },
+      { id: "n96", cat: "regular", badge: "TTT", num: "096", order: 96, title: "토이 스토리", date: "2025.09.10" },
+      { id: "n97", cat: "regular", badge: "TTT", num: "097", order: 97, title: "모노노케 히메", date: "2025.09.17" },
+      { id: "n98", cat: "regular", badge: "TTT", num: "098", order: 98, title: "극장판 체인소 맨: 레제편", date: "2025.09.24" },
+      { id: "n99", cat: "regular", badge: "TTT", num: "099", order: 99, title: "어쩔수가없다", date: "2025.09.24" },
+      { id: "n100", cat: "regular", badge: "TTT", num: "100", order: 100, title: "원 배틀 애프터 어나더", date: "2025.10.01" },
+      { id: "n101", cat: "regular", badge: "TTT", num: "101", order: 101, title: "연의 편지", date: "2025.10.01" },
+      { id: "n102", cat: "regular", badge: "TTT", num: "102", order: 102, title: "나쁜계집애: 달려라 하니", date: "2025.10.07" },
+      { id: "n103", cat: "regular", badge: "TTT", num: "103", order: 103, title: "극장판 주술회전: 회옥·옥절", date: "2025.10.16" },
+      { id: "n104", cat: "regular", badge: "TTT", num: "104", order: 104, title: "코렐라인", date: "2025.10.22" },
+      { id: "n105", cat: "regular", badge: "TTT", num: "105", order: 105, title: "부고니아", date: "2025.11.05" },
+      { id: "n106", cat: "regular", badge: "TTT", num: "106", order: 106, title: "프레데터: 죽음의 땅", date: "2025.11.05" },
+      { id: "n107", cat: "regular", badge: "TTT", num: "107", order: 107, title: "국보", date: "2025.11.19" },
+      { id: "n108", cat: "regular", badge: "TTT", num: "108", order: 108, title: "위키드: 포 굿", date: "2025.11.19" },
+      { id: "n109", cat: "regular", badge: "TTT", num: "109", order: 109, title: "주토피아 2", date: "2025.12.03" },
+      { id: "n110", cat: "regular", badge: "TTT", num: "110", order: 110, title: "극장판 주술회전: 시부야사변×사멸회유", date: "2025.12.03" },
+      { id: "n111", cat: "regular", badge: "TTT", num: "111", order: 111, title: "아바타: 불과 재", date: "2025.12.24" },
+      { id: "n112", cat: "regular", badge: "TTT", num: "112", order: 112, title: "오늘 밤, 세계에서 이 사랑이 사라진다 해도", date: "2025.12.24" },
+      { id: "n113", cat: "regular", badge: "TTT", num: "113", order: 113, title: "화양연화 특별판", date: "2025.12.31" },
+      { id: "n114", cat: "regular", badge: "TTT", num: "114", order: 114, title: "스폰지밥 무비: 네모바지를 찾아서", date: "2026.01.01" },
+      { id: "n115", cat: "regular", badge: "TTT", num: "115", order: 115, title: "끝이 없는 스칼렛", date: "2026.01.14" },
+      { id: "n116", cat: "regular", badge: "TTT", num: "116", order: 116, title: "천공의 성 라퓨타", date: "2026.01.21" },
+      { id: "n117", cat: "regular", badge: "TTT", num: "117", order: 117, title: "직장상사 길들이기", date: "2026.01.28" },
+      { id: "n118", cat: "regular", badge: "TTT", num: "118", order: 118, title: "왕과 사는 남자", date: "2026.02.04" },
+      { id: "n119", cat: "regular", badge: "TTT", num: "119", order: 119, title: "폭풍의 언덕", date: "2026.02.11" },
+      { id: "n120", cat: "regular", badge: "TTT", num: "120", order: 120, title: "휴민트", date: "2026.02.11" },
+      { id: "n121", cat: "regular", badge: "TTT", num: "121", order: 121, title: "호퍼스", date: "2026.03.04" },
+      { id: "n122", cat: "regular", badge: "TTT", num: "122", order: 122, title: "프로젝트 헤일메리", date: "2026.03.18" },
+      { id: "n123", cat: "regular", badge: "TTT", num: "123", order: 123, title: "네가 마지막으로 남긴 노래", date: "2026.04.01" },
+      { id: "n124", cat: "regular", badge: "TTT", num: "124", order: 124, title: "특별편집판 기동전사 건담 철혈의 오펀스 우르드 헌트 -작은 도전자의 궤적-", date: "2026.04.01" },
+      { id: "n125", cat: "regular", badge: "TTT", num: "125", order: 125, title: "마녀 배달부 키키", date: "2026.04.15" },
+      { id: "n126", cat: "regular", badge: "TTT", num: "126", order: 126, title: "슈퍼 마리오 갤럭시", date: "2026.04.29" },
+      { id: "n127", cat: "regular", badge: "TTT", num: "127", order: 127, title: "악마는 프라다를 입는다 2", date: "2026.05.06" },
+      { id: "n128", cat: "regular", badge: "TTT", num: "128", order: 128, title: "마이클", date: "2026.05.13" },
+      { id: "n129", cat: "regular", badge: "TTT", num: "129", order: 129, title: "신극장판 은혼: 요시와라 대염상", date: "2026.05.20" },
+      { id: "n130", cat: "regular", badge: "TTT", num: "130", order: 130, title: "군체", date: "2026.05.27" },
+      { id: "n131", cat: "regular", badge: "TTT", num: "131", order: 131, title: "만달로리안과 그로구", date: "2026.05.27" },
+      { id: "n132", cat: "regular", badge: "TTT", num: "132", order: 132, title: "와일드 씽", date: "2026.06.03" },
+      { id: "n133", cat: "regular", badge: "TTT", num: "133", order: 133, title: "디스클로저 데이", date: "2026.06.10" },
+      { id: "n134", cat: "regular", badge: "TTT", num: "134", order: 134, title: "토이 스토리 5", date: "2026.06.24" },
+      { id: "n135", cat: "regular", badge: "TTT", num: "135", order: 135, title: "슈퍼걸", date: "2026.06.24" },
+      { id: "n136", cat: "regular", badge: "TTT", num: "136", order: 136, title: "마티 슈프림", date: "2026.07.01" },
+      { id: "n137", cat: "regular", badge: "TTT", num: "137", order: 137, title: "모아나", date: "2026.07.08" },
+      { id: "n138", cat: "regular", badge: "TTT", num: "138", order: 138, title: "미니언즈 & 몬스터즈", date: "2026.07.15" },
+      { id: "n139", cat: "regular", badge: "TTT", num: "139", order: 139, title: "호프", date: "2026.07.15" },
+      { id: "n140", cat: "regular", badge: "TTT", num: "140", order: 140, title: "스파이더맨: 브랜드 뉴 데이", date: "2026.07.29" },
+      { id: "n141", cat: "regular", badge: "TTT", num: "141", order: 141, title: "오디세이", date: "2026.08.05" },
+      { id: "n142", cat: "regular", badge: "TTT", num: "142", order: 142, title: "오케이 마담2", date: "2026.08.12" },
+      { id: "n143", cat: "regular", badge: "TTT", num: "143", order: 143, title: "마루 밑 아리에티", date: "2026.08.19" },
+      { id: "n144", cat: "regular", badge: "TTT", num: "144", order: 144, title: "오크 스트리트의 마지막 날", date: "2026.08.26" },
+      { id: "n145", cat: "regular", badge: "TTT", num: "145", order: 145, title: "경주기행", date: "2026.09.02" },
+      { id: "n146", cat: "regular", badge: "TTT", num: "146", order: 146, title: "싱 어게인", date: "2026.09.02" },
+      { id: "n147", cat: "regular", badge: "TTT", num: "147", order: 147, title: "인턴", date: "2026.09.16" },
+      { id: "n148", cat: "regular", badge: "TTT", num: "148", order: 148, title: "암살자(들)", date: "2026.09.23" },
+      { id: "n149", cat: "regular", badge: "TTT", num: "149", order: 149, title: "극장판 치이카와: 인어 섬의 비밀", date: "2026.09.30" },
+      { id: "n150", cat: "regular", badge: "TTT", num: "150", order: 150, title: "부활남: 더 레드", date: "2026.09.30" },
+      { id: "n151", cat: "regular", badge: "TTT", num: "151", order: 151, title: "웨일폴: 고래에 먹힌 남자", date: "2026.10.14" },
+      { id: "n152", cat: "regular", badge: "TTT", num: "152", order: 152, title: "전자오락수호대", date: "2026.10.14" },
+      { id: "n153", cat: "regular", badge: "TTT", num: "153", order: 153, title: "클레이페이스", date: "2026.10.21" },
+      { id: "n154", cat: "regular", badge: "TTT", num: "154", order: 154, title: "진격의 거인: 홍련의 화살", date: "2026.10.28" },
+      { id: "n155", cat: "regular", badge: "TTT", num: "155", order: 155, title: "최종면접", date: "2026.11.04" },
+      { id: "n156", cat: "regular", badge: "TTT", num: "156", order: 156, title: "폭설", date: "2026.11.18" },
+      { id: "n157", cat: "regular", badge: "TTT", num: "157", order: 157, title: "슬픈 열대", date: "2026.11.25" },
+      { id: "n158", cat: "regular", badge: "TTT", num: "158", order: 158, title: "진격의 거인: 자유의 날개", date: "2026.11.25" },
+      { id: "n159", cat: "regular", badge: "TTT", num: "159", order: 159, title: "완벽한 초대", date: "2026.12.02" },
+      { id: "n160", cat: "regular", badge: "TTT", num: "160", order: 160, title: "헥스: 마녀왕국", date: "2026.12.02" },
+      { id: "n161", cat: "regular", badge: "TTT", num: "161", order: 161, title: "인사이드 르윈", date: "2026.12.09" },
+      { id: "n162", cat: "regular", badge: "TTT", num: "162", order: 162, title: "듄: 파트 3", date: "2026.12.16" },
+
+      // Special 1 ~ 9
+      { id: "sp1", cat: "special", badge: "SPECIAL", num: "Sp.1", order: 201, title: "밤낚시", date: "2024.06.14" },
+      { id: "sp2", cat: "special", badge: "SPECIAL", num: "Sp.2", order: 202, title: "깊이 빠져 보다: 알버트", date: "2024.08.01" },
+      { id: "sp3", cat: "special", badge: "SPECIAL", num: "Sp.3", order: 203, title: "미생: 더할 나위 없었다", date: "2024.12.20" },
+      { id: "sp4", cat: "special", badge: "SPECIAL", num: "Sp.4", order: 204, title: "뜻밖의 순간 : 언익스펙티드 저니", date: "2025.01.24" },
+      { id: "sp5", cat: "special", badge: "SPECIAL", num: "Sp.5", order: 205, title: "플로우", date: "2025.02.26" },
+      { id: "sp6", cat: "special", badge: "SPECIAL", num: "Sp.6", order: 206, title: "어쩔수가없다 (SVIP)", date: "2025.09.01" },
+      { id: "sp7", cat: "special", badge: "SPECIAL", num: "Sp.7", order: 207, title: "아티스트 배지 수집용 스페셜 TTT", date: "2025.09.01" },
+      { id: "sp8", cat: "special", badge: "SPECIAL", num: "Sp.8", order: 208, title: "유니버설 BIG 5 패키지", date: "2026.04.23" },
+      { id: "sp9", cat: "special", badge: "SPECIAL", num: "Sp.9", order: 209, title: "30주년 기념 TTT", date: "2027.01.11" },
+
+      // ICECON 1 ~ 20
+      { id: "ice1", cat: "icecon", badge: "ICECON", num: "01", order: 301, title: "크레센도", date: "2023.12.20" },
+      { id: "ice2", cat: "icecon", badge: "ICECON", num: "02", order: 302, title: "지오디 마스터피스 더 무비", date: "2024.01.10" },
+      { id: "ice3", cat: "icecon", badge: "ICECON", num: "03", order: 303, title: "월레스와 그로밋 더 클래식 컬렉션", date: "2024.02.21" },
+      { id: "ice4", cat: "icecon", badge: "ICECON", num: "04", order: 304, title: "에픽하이 20 더 무비", date: "2024.03.20" },
+      { id: "ice5", cat: "icecon", badge: "ICECON", num: "05", order: 305, title: "슈가 | 어거스트 디 투어 '디-데이' 더 무비", date: "2024.04.10" },
+      { id: "ice6", cat: "icecon", badge: "ICECON", num: "06", order: 306, title: "에스파: 월드 투어 인 시네마", date: "2024.04.10" },
+      { id: "ice7", cat: "icecon", badge: "ICECON", num: "07", order: 307, title: "이준호 콘서트: 다시 만나는 날", date: "2024.07.24" },
+      { id: "ice8", cat: "icecon", badge: "ICECON", num: "08", order: 308, title: "블랙핑크 월드투어 [본 핑크] 인 시네마", date: "2024.07.31" },
+      { id: "ice9", cat: "icecon", badge: "ICECON", num: "09", order: 309, title: "임영웅│아임 히어로 더 스타디움", date: "2024.08.28" },
+      { id: "ice10", cat: "icecon", badge: "ICECON", num: "10", order: 310, title: "레드불 T1 다큐멘터리: 함께 날아오르다", date: "2024.09.04" },
+      { id: "ice11", cat: "icecon", badge: "ICECON", num: "11", order: 311, title: "정국: 아이 엠 스틸", date: "2024.09.18" },
+      { id: "ice12", cat: "icecon", badge: "ICECON", num: "12", order: 312, title: "하이라이트: 라이츠 고 온 어게인 인 시네마", date: "2024.10.16" },
+      { id: "ice13", cat: "icecon", badge: "ICECON", num: "13", order: 313, title: "백현: 론스달라이트 닷 인 시네마", date: "2024.11.27" },
+      { id: "ice14", cat: "icecon", badge: "ICECON", num: "14", order: 314, title: "엔시티 드림 미스터리 랩: 드림 이스케이프 인 시네마", date: "2024.12.11" },
+      { id: "ice15", cat: "icecon", badge: "ICECON", num: "15", order: 315, title: "아이유 콘서트 : 더 위닝", date: "2025.01.24" },
+      { id: "ice16", cat: "icecon", badge: "ICECON", num: "16", order: 316, title: "에이티즈 월드 투어 [투워즈 더 라이트 : 윌 투 파워] 인 시네마", date: "2025.05.07" },
+      { id: "ice17", cat: "icecon", badge: "ICECON", num: "17", order: 317, title: "이세계 페스티벌 2025 - 이세계아이돌 Part", date: "2025.05.17" },
+      { id: "ice18", cat: "icecon", badge: "ICECON", num: "18", order: 318, title: "6DAYS", date: "2025.08.13" },
+      { id: "ice19", cat: "icecon", badge: "ICECON", num: "19", order: 319, title: "원 인 어 밀리언", date: "2025.10.21" },
+      { id: "ice20", cat: "icecon", badge: "ICECON", num: "20", order: 320, title: "제이홉 투어 ‘홉 온 더 스테이지’ 더 무비", date: "2025.11.12" },
+
+      // Encore & Koongya
+      { id: "enc149", cat: "encore", badge: "ENCORE", num: "149", order: 401, title: "극장판 치이카와: 인어 섬의 비밀 (앵콜)", date: "2026.12.10" },
+      { id: "koongya", cat: "encore", badge: "KOONGYA", num: "SP", order: 402, title: "That's The KOONGYA: 돌격! 쿵야 레스토랑즈", date: "2024.03.20" }
+    ];
+
+    /* 앱 안에 묶어 둔 오프라인 포스터 (posters/<id>.jpg) */
+    const BUNDLED_POSTER_IDS = new Set(["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n20", "n21", "n22", "n23", "n24", "n25", "n26", "n27", "n28", "n29", "n30", "n31", "n32", "n33", "n34", "n35", "n36", "n37", "n38", "n39", "n40", "n41", "n42", "n43", "n44", "n45", "n46", "n47", "n48", "n49", "n50", "n51", "n52", "n53", "n54", "n55", "n56", "n57", "n58", "n59", "n60", "n61", "n62", "n63", "n64", "n65", "n66", "n67", "n68", "n69", "n70", "n71", "n72", "n73", "n74", "n75", "n76", "n77", "n78", "n79", "n80", "n81", "n82", "n83", "n84", "n85", "n86", "n87", "n88", "n89", "n90", "n91", "n92", "n93", "n94", "n95", "n96", "n97", "n98", "n99", "n100", "n101", "n102", "n103", "n104", "n105", "n106", "n107", "n108", "n109", "n110", "n111", "n112", "n113", "n114", "n115", "n116", "n117", "n118", "n119", "n120", "n121", "n122", "n123", "n124", "n125", "n126", "n127", "n128", "n129", "n130", "n131", "n132", "n133", "n134", "n135", "n136", "n137", "n138", "n139", "n140", "n141", "n142", "n143", "n144", "n145", "n146", "n147", "n148", "n149", "n150", "n151", "n152", "n153", "n154", "n155", "n156", "n157", "n158", "n159", "n160", "n161", "n162", "sp1", "sp2", "sp5", "sp6", "ice1", "ice2", "ice3", "ice4", "ice5", "ice6", "ice7", "ice8", "ice9", "ice11", "ice13", "ice14", "ice15", "ice16", "ice18", "ice19", "ice20", "enc149"]);
+
+    /* ───────── 사이트 목록 (ttt-data.json) ─────────
+       GitHub Pages의 같은 폴더에 있는 ttt-data.json 을 열 때마다 조용히 확인해서
+       새 TTT가 추가돼 있으면 목록에 합쳐 보여 준다. (인터넷이 없거나 실패하면 기본 193종 그대로)
+       포스터는 모두 이 사이트 기준 상대 경로 posters/<id>.jpg 로 불러온다. */
+    const SITE_DATA_URL = "ttt-data.json";
+    const SITE_TIMEOUT_MS = 7000;
+    const PATCH_CATS = ["regular", "special", "icecon", "encore"];
+    const PATCH_ID_RE = /^[a-z0-9]{1,16}$/;
+    const BACKUP_PREFIX = "TTT1:";
+    const BACKUP_LAST_KEY = "ttt_last_backup_at";
+
+    let ITEMS = BUNDLED_ITEMS.slice();     /* 지금 화면에 쓰는 목록 (기본 → 사이트 목록 병합) */
+    let sitePosterIds = new Set(BUNDLED_POSTER_IDS); /* posters/<id>.jpg 가 있는 id */
+    let siteMeta = { version: null, updatedAt: null };
+    let siteReady = false;
+    let backupStatus = { kind: "", message: "" };
+
+    const keyFor = (id) => `ttt_owned_${id}`;
+    const isOwned = (id) => localStorage.getItem(keyFor(id)) === "1";
+
+    /* 길게 누르기 판정 */
+    const LONG_PRESS_MS = 500;   /* 이만큼 누르고 있으면 보유 해제 */
+    const MOVE_CANCEL_PX = 9;    /* 손가락이 이만큼 움직이면 스크롤로 보고 취소 */
+    const CLICK_GUARD_MS = 900;  /* 롱프레스 직후 따라오는 click 무시 */
+
+    let activeCat = "all";
+    let activeStatus = "all";
+    let sortDesc = false;
+    let query = "";
+
+    const listEl = document.getElementById("list");
+    const searchEl = document.getElementById("search");
+    const sortBtn = document.getElementById("sort-btn");
+    const showingCountEl = document.getElementById("showing-count");
+    const statRegEl = document.getElementById("stat-regular");
+    const statExtraEl = document.getElementById("stat-extra");
+    const statPctEl = document.getElementById("stat-pct");
+    const progressFillEl = document.getElementById("progress-fill");
+    const progressPctEl = document.getElementById("progress-pct");
+    const toastEl = document.getElementById("toast");
+    const statRegLabelEl = document.getElementById("stat-regular-label");
+    const heroSubtitleEl = document.getElementById("hero-subtitle");
+    const heroTotalEl = document.getElementById("hero-total");
+    const backupSheetEl = document.getElementById("backup-sheet");
+    const backupTextEl = document.getElementById("backup-text");
+    const backupMsgEl = document.getElementById("backup-msg");
+    const backupCountEl = document.getElementById("site-count");
+    const backupOwnedEl = document.getElementById("owned-count");
+    const backupVersionEl = document.getElementById("site-version");
+    const backupLastEl = document.getElementById("backup-last");
+    const backupOpenLabelEl = document.getElementById("backup-open-label");
+    const backupDotEl = document.getElementById("backup-dot");
+    const backupMakeBtn = document.getElementById("backup-make");
+    const backupCopyBtn = document.getElementById("backup-copy");
+    const backupPasteBtn = document.getElementById("backup-paste");
+    const backupRestoreBtn = document.getElementById("backup-restore");
+    let sheetHideTimer = null;
+    let toastTimer = null;
+    let releaseGuardUntil = 0; /* 필터 목록이 다시 그려진 직후의 엉뚱한 탭 방지 */
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+        toastTimer = null;
+      }, 2400);
+    }
+
+    function ticketLabel(item, owned) {
+      return owned
+        ? `${item.num} ${item.title}, 보유 중 · 길게 누르면 보유 해제`
+        : `${item.num} ${item.title}, 미보유 · 탭해서 보유 체크`;
+    }
+
+    /* 보유 상태 저장 + 카드/통계 갱신 */
+    function setOwned(btn, item, want) {
+      if (want) localStorage.setItem(keyFor(item.id), "1");
+      else localStorage.removeItem(keyFor(item.id));
+      btn.classList.toggle("owned", want);
+      const stampEl = btn.querySelector(".stamp");
+      if (stampEl) stampEl.textContent = want ? "★ 보유" : "미보유";
+      btn.setAttribute("aria-pressed", want ? "true" : "false");
+      btn.setAttribute("aria-label", ticketLabel(item, want));
+      updateStats();
+      if (activeStatus !== "all") render();
+    }
+
+    /* 미보유 = 짧은 탭으로 체크 / 보유 = 길게 눌러 해제(짧은 탭은 안내만) */
+    function bindTicket(btn, item) {
+      let holdTimer = null;
+      let startX = 0;
+      let startY = 0;
+      let pressing = false;
+      let guardUntil = 0;
+
+      const stopPress = () => {
+        if (holdTimer !== null) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        pressing = false;
+        btn.classList.remove("pressing");
+      };
+
+      btn.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (pressing) stopPress();
+        pressing = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        btn.classList.add("pressing");
+        if (!isOwned(item.id)) return; /* 미보유는 한 번 탭하면 바로 체크 */
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          if (!pressing) return;
+          stopPress();
+          guardUntil = Date.now() + CLICK_GUARD_MS;
+          if (activeStatus !== "all") releaseGuardUntil = Date.now() + 300; /* 목록이 다시 그려진 직후 */
+          if (navigator.vibrate) {
+            try { navigator.vibrate(20); } catch (_) { /* 무시 */ }
+          }
+          btn.classList.add("just-released");
+          setTimeout(() => btn.classList.remove("just-released"), 480);
+          setOwned(btn, item, false);
+          showToast("보유 해제 · 탭하면 다시 담겨요");
+        }, LONG_PRESS_MS);
+      });
+
+      /* 손가락이 움직이면 스크롤로 보고 즉시 취소 */
+      btn.addEventListener("pointermove", (e) => {
+        if (!pressing) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > MOVE_CANCEL_PX) stopPress();
+      });
+      btn.addEventListener("pointerup", stopPress);
+      btn.addEventListener("pointercancel", stopPress);
+      btn.addEventListener("pointerleave", stopPress);
+      btn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      btn.addEventListener("click", (e) => {
+        stopPress();
+        /* 방금 롱프레스로 해제했다면 따라오는 click 은 무시 */
+        if (Date.now() < Math.max(guardUntil, releaseGuardUntil)) {
+          e.preventDefault();
+          return;
+        }
+        if (isOwned(item.id)) {
+          btn.classList.remove("wiggle");
+          void btn.offsetWidth;
+          btn.classList.add("wiggle");
+          setTimeout(() => btn.classList.remove("wiggle"), 380);
+          showToast("길게 누르면 보유가 해제돼요");
+          return;
+        }
+        setOwned(btn, item, true);
+      });
+    }
+
+    const escapeAttr = (text) => String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;");
+
+    function shortBadgeFor(item) {
+      return item.cat === "regular" ? "TTT"
+        : item.cat === "special" ? "SP"
+        : item.cat === "icecon" ? "ICECON"
+        : "ENCORE";
+    }
+
+    /* 포스터가 없는 항목(또는 이미지 로드 실패)용 오프라인 티켓 스텁 아트 */
+    function stubArtInner(item, shortBadge, year) {
+      return `
+              <span class="art-badge">${shortBadge}</span>
+              <span class="art-num">${item.num}</span>
+              <span class="art-year">${year}</span>
+            `;
+    }
+
+    /* 포스터 주소: 이 사이트의 상대 경로 posters/<id>.jpg → 없으면 스텁 아트 */
+    function posterSrcFor(item) {
+      if (sitePosterIds.has(item.id)) return `posters/${encodeURIComponent(item.id)}.jpg`;
+      return null;
+    }
+
+    function posterArtMarkup(item, shortBadge, year) {
+      const src = posterSrcFor(item);
+      if (src) {
+        return `<div class="poster-art has-poster">
+              <img class="poster-img" src="${escapeAttr(src)}" alt="${escapeAttr(`${item.title} 포스터`)}" loading="lazy" decoding="async" draggable="false">
+            </div>`;
+      }
+      return `<div class="poster-art" aria-hidden="true">${stubArtInner(item, shortBadge, year)}</div>`;
+    }
+
+    function updateStats() {
+      let regOwned = 0;
+      let extraOwned = 0;
+      const catCounts = { regular: 0, special: 0, icecon: 0, encore: 0 };
+      let maxRegNum = 0;
+      let firstDate = "";
+      let lastDate = "";
+      for (const item of ITEMS) {
+        catCounts[item.cat] = (catCounts[item.cat] || 0) + 1;
+        const owned = isOwned(item.id);
+        if (item.cat === "regular") {
+          if (owned) regOwned++;
+          const n = parseInt(item.num, 10);
+          if (Number.isFinite(n) && n > maxRegNum) maxRegNum = n;
+          if (item.date) {
+            if (!firstDate || item.date < firstDate) firstDate = item.date;
+            if (!lastDate || item.date > lastDate) lastDate = item.date;
+          }
+        } else if (owned) {
+          extraOwned++;
+        }
+      }
+      const regTotal = catCounts.regular;
+      const extraTotal = ITEMS.length - regTotal;
+      const totalOwned = regOwned + extraOwned;
+      const missingCount = ITEMS.length - totalOwned;
+      const pct = ITEMS.length ? ((totalOwned / ITEMS.length) * 100).toFixed(1) : "0.0";
+      statRegEl.textContent = `${regOwned} / ${regTotal}`;
+      statExtraEl.textContent = `${extraOwned} / ${extraTotal}`;
+      statPctEl.textContent = `${pct}%`;
+      progressFillEl.style.width = `${pct}%`;
+      if (progressPctEl) progressPctEl.textContent = `${pct}%`;
+      if (statRegLabelEl) statRegLabelEl.textContent = `정규 (1~${maxRegNum || regTotal})`;
+      if (heroSubtitleEl && firstDate && lastDate) {
+        heroSubtitleEl.textContent = `${firstDate} ~ ${lastDate} 기준 · 탭하면 체크, 길게 누르면 해제`;
+      }
+      if (heroTotalEl) heroTotalEl.textContent = `TTT ${ITEMS.length}`;
+
+      document.querySelectorAll("#cat-tabs .pill").forEach((el) => {
+        const cat = el.dataset.cat;
+        if (cat === "all") el.textContent = `전체 (${ITEMS.length})`;
+        else if (cat === "regular") el.textContent = `정규 (${catCounts.regular})`;
+        else if (cat === "special") el.textContent = `스페셜 (${catCounts.special})`;
+        else if (cat === "icecon") el.textContent = `ICECON (${catCounts.icecon})`;
+        else if (cat === "encore") el.textContent = `앵콜·쿵야 (${catCounts.encore})`;
+      });
+
+      const statusBtns = document.querySelectorAll("#status-tabs .mini-pill");
+      if (statusBtns[0]) statusBtns[0].textContent = `모두 (${ITEMS.length})`;
+      if (statusBtns[1]) statusBtns[1].textContent = `보유 (${totalOwned})`;
+      if (statusBtns[2]) statusBtns[2].textContent = `미보유 (${missingCount})`;
+      updateBackupCounts();
+    }
+
+    function render() {
+      const q = query.trim().toLowerCase();
+      let filtered = ITEMS.filter((item) => {
+        if (activeCat !== "all" && item.cat !== activeCat) return false;
+        const owned = isOwned(item.id);
+        if (activeStatus === "owned" && !owned) return false;
+        if (activeStatus === "missing" && owned) return false;
+        if (q) {
+          const hay = `${item.num} ${item.title} ${item.date} ${item.badge}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortDesc) return b.date.localeCompare(a.date) || b.order - a.order;
+        return a.order - b.order;
+      });
+
+      showingCountEl.textContent = `${filtered.length}개 표시`;
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "조건에 맞는 티켓이 없어요.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      let lastGroup = "";
+      const groupFor = (item) => {
+        if (item.cat === "regular") return `${item.date.slice(0, 4)}년 · 정규 TTT`;
+        if (item.cat === "special") return "스페셜 TTT";
+        if (item.cat === "icecon") return "ICECON";
+        return "앵콜 · 쿵야";
+      };
+
+      for (const item of filtered) {
+        if (!q) {
+          const g = groupFor(item);
+          if (g !== lastGroup) {
+            lastGroup = g;
+            const div = document.createElement("div");
+            div.className = "section-divider";
+            div.textContent = g;
+            frag.appendChild(div);
+          }
+        }
+        const owned = isOwned(item.id);
+        const year = item.date.slice(0, 4);
+        const theme = item.cat === "regular" ? `y${year}` : item.cat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ticket${owned ? " owned" : ""}`;
+        btn.dataset.id = item.id;
+        btn.dataset.theme = theme;
+        btn.dataset.cat = item.cat;
+        const shortBadge = shortBadgeFor(item);
+        btn.innerHTML = `
+          <div class="stub">
+            <span class="stub-cat">${item.badge}</span>
+            <span class="stub-num">${item.num}</span>
+            <span class="stub-year">${year}</span>
+          </div>
+          <div class="ticket-main">
+            ${posterArtMarkup(item, shortBadge, year)}
+            <div class="ticket-body">
+              <div class="ticket-title">${item.title}</div>
+              <div class="ticket-meta">
+                <span class="ticket-date">${item.date}</span>
+                <span class="barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="stamp" aria-hidden="true">${owned ? "★ 보유" : "미보유"}</div>
+          </div>
+          <span class="hold-bar" aria-hidden="true"></span>
+        `;
+        btn.setAttribute("aria-pressed", owned ? "true" : "false");
+        btn.setAttribute("aria-label", ticketLabel(item, owned));
+        bindTicket(btn, item);
+        frag.appendChild(btn);
+      }
+      listEl.appendChild(frag);
+
+      /* 포스터 이미지를 못 불러오면 티켓 스텁 아트로 대체 */
+      listEl.querySelectorAll(".poster-img").forEach((img) => {
+        img.addEventListener("error", () => {
+          const art = img.closest(".poster-art");
+          const btn = img.closest(".ticket");
+          const item = btn && ITEMS.find((x) => x.id === btn.dataset.id);
+          if (!art || !item) return;
+          art.classList.remove("has-poster");
+          art.setAttribute("aria-hidden", "true");
+          art.innerHTML = stubArtInner(item, shortBadgeFor(item), item.date.slice(0, 4));
+        }, { once: true });
+      });
+    }
+
+    document.getElementById("cat-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll("#cat-tabs .pill").forEach((el) => el.classList.toggle("active", el === btn));
+      render();
+    });
+
+    document.getElementById("status-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mini-pill");
+      if (!btn) return;
+      activeStatus = btn.dataset.status;
+      document.querySelectorAll("#status-tabs .mini-pill").forEach((el) => el.classList.toggle("active", el === btn));
+      render();
+    });
+
+    sortBtn.addEventListener("click", () => {
+      sortDesc = !sortDesc;
+      sortBtn.textContent = sortDesc ? "최신순" : "번호순";
+      render();
+    });
+
+    searchEl.addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    /* ───────── 사이트 목록 + 보유 백업 엔진 ───────── */
+    function readStored(key) {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    }
+
+    function writeStored(key, value) {
+      try {
+        if (value == null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* 저장 공간이 없거나 막혀도 화면은 계속 동작 */ }
+    }
+
+    function normalizeSiteItem(raw, index) {
+      if (!raw || typeof raw !== "object") return null;
+      const id = String(raw.id || "").trim().toLowerCase();
+      const title = String(raw.title == null ? "" : raw.title).trim();
+      if (!PATCH_ID_RE.test(id) || !title) return null;
+      const cat = PATCH_CATS.includes(raw.cat) ? raw.cat : "regular";
+      const badge = String(raw.badge == null ? (cat === "regular" ? "TTT" : cat.toUpperCase()) : raw.badge).trim().slice(0, 12) || "TTT";
+      const num = String(raw.num == null ? "" : raw.num).trim().slice(0, 8) || id;
+      const date = /^\d{4}\.\d{2}\.\d{2}$/.test(String(raw.date || "")) ? String(raw.date) : "2027.01.01";
+      const orderNumber = Number(raw.order);
+      const order = Number.isFinite(orderNumber) ? orderNumber : 1000 + index;
+      return { id, cat, badge, num, order, title: title.slice(0, 120), date };
+    }
+
+    function parseSiteCatalog(data) {
+      if (!data || typeof data !== "object" || !Array.isArray(data.items)) return null;
+      const items = [];
+      const seen = new Set();
+      data.items.forEach((raw, index) => {
+        const item = normalizeSiteItem(raw, index);
+        if (item && !seen.has(item.id)) { seen.add(item.id); items.push(item); }
+      });
+      if (items.length === 0) return null;
+      const posterIds = Array.isArray(data.posterIds)
+        ? data.posterIds.map((x) => String(x).trim().toLowerCase()).filter((x) => PATCH_ID_RE.test(x))
+        : [];
+      return {
+        version: data.version == null ? "?" : String(data.version).slice(0, 16),
+        updatedAt: data.updatedAt == null ? "" : String(data.updatedAt).slice(0, 32),
+        items,
+        posterIds: Array.from(new Set(posterIds)),
+      };
+    }
+
+    /* 사이트 목록을 기본 목록 위에 덮어쓴다: 같은 id 는 사이트 내용, 새 id 는 추가, 기본에만 있는 항목은 유지 */
+    function mergeWithBundled(siteItems) {
+      const byId = new Map();
+      for (const item of BUNDLED_ITEMS) byId.set(item.id, item);
+      for (const item of siteItems) byId.set(item.id, item);
+      return Array.from(byId.values()).sort((a, b) => (a.order - b.order) || a.date.localeCompare(b.date));
+    }
+
+    function catalogSignature(items) {
+      return items.map((x) => `${x.id}|${x.cat}|${x.badge}|${x.num}|${x.order}|${x.title}|${x.date}`).join("\n");
+    }
+
+    function applySiteCatalog(parsed) {
+      const prevSig = catalogSignature(ITEMS);
+      const prevPosters = Array.from(sitePosterIds).sort().join(",");
+      ITEMS = mergeWithBundled(parsed.items);
+      sitePosterIds = new Set([...BUNDLED_POSTER_IDS, ...parsed.posterIds]);
+      siteMeta = { version: parsed.version, updatedAt: parsed.updatedAt };
+      siteReady = true;
+      const nextSig = catalogSignature(ITEMS);
+      const nextPosters = Array.from(sitePosterIds).sort().join(",");
+      if (nextSig !== prevSig || nextPosters !== prevPosters) {
+        updateStats();
+        render();
+      }
+      updateBackupUi();
+    }
+
+    function formatStamp(iso) {
+      if (!iso) return "없음";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+      const two = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
+    }
+
+    async function fetchSiteCatalog() {
+      const url = `${SITE_DATA_URL}?t=${Date.now()}`;
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), SITE_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(url, {
+          method: "GET",
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return parseSiteCatalog(data);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    /* 사이트의 ttt-data.json 을 확인해 최신 목록으로 맞춘다. 실패하면 지금 목록을 그대로 둔다. */
+    async function refreshSiteCatalog(options) {
+      const silent = !!(options && options.silent);
+      try {
+        const parsed = await fetchSiteCatalog();
+        if (parsed) {
+          applySiteCatalog(parsed);
+        } else if (!silent) {
+          backupStatus = { kind: "error", message: "ttt-data.json 형식이 올바르지 않아 지금 목록으로 보여요." };
+          updateBackupUi();
+        }
+      } catch (_) {
+        if (!silent) {
+          backupStatus = { kind: "error", message: "목록을 확인하지 못했어요 · 지금 보이는 목록으로 계속 볼게요." };
+          updateBackupUi();
+        }
+      }
+    }
+
+    /* ───────── 보유 목록 백업 코드 ─────────
+       형식: TTT1:n1,n2,n3...  (항목 id만 담기며 이름·전화번호 같은 개인정보는 없음)
+       JSON 배열(["n1","n2"]) 이나 쉼표 목록(n1,n2)도 복원 시 받아 준다. */
+    function ownedIds() {
+      const ids = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith("ttt_owned_") && localStorage.getItem(key) === "1") {
+            ids.push(key.slice("ttt_owned_".length));
+          }
+        }
+      } catch (_) { return []; }
+      return ids.sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+    }
+
+    function makeBackupCode() {
+      return BACKUP_PREFIX + ownedIds().join(",");
+    }
+
+    function parseBackupCode(text) {
+      const raw = String(text || "").trim();
+      if (!raw) return null;
+      let ids = null;
+      if (raw.startsWith(BACKUP_PREFIX)) {
+        const body = raw.slice(BACKUP_PREFIX.length).trim();
+        ids = body ? body.split(/[\s,]+/) : [];
+      } else if (raw.startsWith("[") || raw.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) ids = parsed;
+          else if (parsed && Array.isArray(parsed.owned)) ids = parsed.owned;
+          else if (parsed && Array.isArray(parsed.items)) ids = parsed.items;
+          else return null;
+        } catch (_) { return null; }
+      } else {
+        ids = raw.split(/[\s,]+/);
+      }
+      const clean = [];
+      const seen = new Set();
+      for (const value of ids) {
+        const id = String(value == null ? "" : typeof value === "object" ? (value.id || "") : value).trim().toLowerCase();
+        if (PATCH_ID_RE.test(id) && !seen.has(id)) { seen.add(id); clean.push(id); }
+      }
+      if (ids.length > 0 && clean.length === 0) return null;
+      return clean;
+    }
+
+    function applyOwnedIds(ids) {
+      const keep = new Set(ids);
+      const toRemove = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith("ttt_owned_") && localStorage.getItem(key) === "1") {
+            const id = key.slice("ttt_owned_".length);
+            if (!keep.has(id)) toRemove.push(key);
+          }
+        }
+        toRemove.forEach((key) => localStorage.removeItem(key));
+        ids.forEach((id) => localStorage.setItem(keyFor(id), "1"));
+      } catch (_) { /* 저장 공간이 막혀도 화면은 계속 동작 */ }
+    }
+
+    function updateBackupCounts() {
+      if (backupCountEl) backupCountEl.textContent = `${ITEMS.length}종`;
+      if (backupOwnedEl) backupOwnedEl.textContent = `${ownedIds().length}종`;
+    }
+
+    function updateBackupUi() {
+      updateBackupCounts();
+      if (backupVersionEl) {
+        backupVersionEl.textContent = siteMeta.version
+          ? `v${siteMeta.version}${siteMeta.updatedAt ? ` · ${siteMeta.updatedAt.slice(0, 10)}` : ""}`
+          : "기본 v1";
+      }
+      const last = readStored(BACKUP_LAST_KEY) || "";
+      if (backupLastEl) backupLastEl.textContent = formatStamp(last);
+      if (backupDotEl) backupDotEl.classList.toggle("on", !!last);
+      if (backupMsgEl) {
+        backupMsgEl.textContent = backupStatus.message || "";
+        backupMsgEl.className = "sheet-msg" + (backupStatus.kind ? ` ${backupStatus.kind}` : "");
+      }
+      if (backupOpenLabelEl) backupOpenLabelEl.textContent = "보유 백업 · 저장 안내";
+    }
+
+    /* 클립보드: 앱(WebView)은 AndroidBridge, 웹 브라우저는 Clipboard API → execCommand 순서로 시도 */
+    function copyToClipboard(text) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.copyText === "function") {
+        try {
+          window.AndroidBridge.copyText(text);
+          return Promise.resolve(true);
+        } catch (_) { /* 아래 방법으로 이어서 시도 */ }
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function legacyCopy(text) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-1000px";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        return ok;
+      } catch (_) { return false; }
+    }
+
+    async function pasteFromClipboard() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.getText === "function") {
+        try { return window.AndroidBridge.getText() || ""; } catch (_) { return ""; }
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+        try { return await navigator.clipboard.readText(); } catch (_) { return ""; }
+      }
+      return "";
+    }
+
+    function openBackupSheet() {
+      if (!backupSheetEl) return;
+      if (sheetHideTimer) { clearTimeout(sheetHideTimer); sheetHideTimer = null; }
+      backupStatus = { kind: "", message: "" };
+      if (!backupTextEl.value.trim() && ownedIds().length) backupTextEl.value = makeBackupCode();
+      updateBackupUi();
+      backupSheetEl.hidden = false;
+      document.body.classList.add("sheet-lock");
+      requestAnimationFrame(() => backupSheetEl.classList.add("open"));
+    }
+
+    function closeBackupSheet() {
+      if (!backupSheetEl || backupSheetEl.hidden) return;
+      backupSheetEl.classList.remove("open");
+      document.body.classList.remove("sheet-lock");
+      sheetHideTimer = setTimeout(() => {
+        if (!backupSheetEl.classList.contains("open")) backupSheetEl.hidden = true;
+        sheetHideTimer = null;
+      }, 190);
+    }
+
+    const backupOpenBtn = document.getElementById("backup-open");
+    const backupCloseBtn = document.getElementById("backup-close");
+    if (backupOpenBtn) backupOpenBtn.addEventListener("click", openBackupSheet);
+    if (backupCloseBtn) backupCloseBtn.addEventListener("click", closeBackupSheet);
+    if (backupSheetEl) backupSheetEl.addEventListener("click", (e) => { if (e.target === backupSheetEl) closeBackupSheet(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backupSheetEl && !backupSheetEl.hidden) closeBackupSheet();
+    });
+
+    if (backupMakeBtn) backupMakeBtn.addEventListener("click", () => {
+      const code = makeBackupCode();
+      backupTextEl.value = code;
+      try { backupTextEl.focus(); backupTextEl.setSelectionRange(0, code.length); } catch (_) { /* 무시 */ }
+      writeStored(BACKUP_LAST_KEY, new Date().toISOString());
+      const count = ownedIds().length;
+      backupStatus = { kind: "ok", message: `백업 코드를 만들었어요 · 보유 ${count}종 · 복사해서 안전한 곳에 두세요.` };
+      updateBackupUi();
+      showToast("백업 코드를 만들었어요");
+    });
+
+    if (backupCopyBtn) backupCopyBtn.addEventListener("click", async () => {
+      let code = backupTextEl.value.trim();
+      if (!code || parseBackupCode(code) === null) {
+        code = makeBackupCode();
+        backupTextEl.value = code;
+        writeStored(BACKUP_LAST_KEY, new Date().toISOString());
+      }
+      const ok = await copyToClipboard(code);
+      if (ok) {
+        backupStatus = { kind: "ok", message: "백업 코드를 클립보드에 복사했어요 · 메모장이나 카카오톡 ‘나에게 보내기’에 붙여 두세요." };
+        showToast("백업 코드를 복사했어요");
+      } else {
+        backupStatus = { kind: "error", message: "복사하지 못했어요. 코드 칸을 눌러 직접 선택해 복사해 주세요." };
+      }
+      updateBackupUi();
+    });
+
+    if (backupPasteBtn) backupPasteBtn.addEventListener("click", async () => {
+      const text = String(await pasteFromClipboard()).trim();
+      if (!text) {
+        backupStatus = { kind: "error", message: "클립보드가 비어 있거나 읽을 수 없어요. 백업 코드 칸을 눌러 직접 붙여넣어 주세요." };
+        updateBackupUi();
+        return;
+      }
+      backupTextEl.value = text;
+      backupStatus = { kind: "", message: "클립보드에서 붙여넣었어요. ‘이 코드로 복원’을 눌러 주세요." };
+      updateBackupUi();
+    });
+
+    if (backupRestoreBtn) backupRestoreBtn.addEventListener("click", () => {
+      const ids = parseBackupCode(backupTextEl.value);
+      if (ids === null) {
+        backupStatus = { kind: "error", message: "백업 코드를 확인해 주세요. 예: TTT1:n1,n2,n3" };
+        updateBackupUi();
+        return;
+      }
+      const before = ownedIds().length;
+      applyOwnedIds(ids);
+      const after = ownedIds().length;
+      backupStatus = { kind: "ok", message: `복원 완료 · 보유 ${before}종 → ${after}종` };
+      updateStats();
+      render();
+      updateBackupUi();
+      showToast("보유 목록을 복원했어요");
+    });
+
+    function initCatalog() {
+      updateStats();
+      render();
+      updateBackupUi();
+      refreshSiteCatalog({ silent: true });
+    }
+
+    initCatalog();
+  </script>
+</body>
+</html>
