@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-22T12:20:00+09:00",
+  "version": 2,
+  "updatedAt": "2026-12-24T11:13:09+09:00",
   "items": [
     {
       "id": "n1",
@@ -1459,6 +1459,16 @@
       "order": 162,
       "title": "듄: 파트 3",
       "date": "2026.12.16"
+    },
+    {
+      "id": "n163",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "163",
+      "order": 163,
+      "title": "어벤져스: 둠스데이",
+      "date": "2026.12.23",
+      "posterUrl": "https://wimg.sedaily.com/news/legacy/2026/01/14/2K7AR6NOVL_10.jpg"
     },
     {
       "id": "sp1",
