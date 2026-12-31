@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-24T11:13:09+09:00",
+  "version": 3,
+  "updatedAt": "2026-12-31T11:13:04+09:00",
   "items": [
     {
       "id": "n1",
@@ -1469,6 +1469,16 @@
       "title": "어벤져스: 둠스데이",
       "date": "2026.12.23",
       "posterUrl": "https://wimg.sedaily.com/news/legacy/2026/01/14/2K7AR6NOVL_10.jpg"
+    },
+    {
+      "id": "n164",
+      "cat": "regular",
+      "badge": "TTT",
+      "num": "164",
+      "order": 164,
+      "title": "실연당한 사람들을 위한 일곱 시 조찬모임",
+      "date": "2026.12.30",
+      "posterUrl": "https://img.etoday.co.kr/pto_db/2026/12/600/20261222173657_2437685_600_858.jpg"
     },
     {
       "id": "sp1",
